@@ -47,7 +47,8 @@ Sessions that need attention come first. Status values are explained in
 
 ### `send SESSION [TEXT...]`
 
-Types the text and presses Enter; several words are joined with spaces. With `-` as the text, it
+Types the text and presses Enter; several words are joined with spaces. A window that does not
+exist is refused, instead of letting screen drop the text. With `-` as the text, it
 reads standard input. Without text, only Enter is sent. Characters screen interprets (`\`, `^`,
 `$`) are escaped and long text is sent in chunks.
 
@@ -106,7 +107,7 @@ Sends a test alert to every channel configured in `[notify]` and reports what fa
 | Flag | Meaning |
 |---|---|
 | `--agent A` | `claude` (default), `codex`, `gemini` or `aider` |
-| `--command CMD` | hook command (default: absolute path of switchboard + ` hook`); `print` and `install` |
+| `--command CMD` | hook command (default: absolute path of switchboard + ` hook`); must run `switchboard` or `swb` with the argument `hook`; `print` and `install` |
 | `--settings FILE` | settings file (default: the agent's user settings); `install` and `uninstall` |
 | `-y`, `--yes` | do not ask; `install` and `uninstall` |
 

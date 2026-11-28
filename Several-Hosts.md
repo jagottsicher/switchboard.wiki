@@ -24,7 +24,9 @@ switchboard hosts install agents
    same version for that platform and checks it against the release checksums. A build that is
    not a release can only be copied to a host with the same platform.
 3. The binary goes to the `binary` path of the host if that is a path, otherwise to
-   `~/.local/bin/switchboard`.
+   `~/.local/bin/switchboard`. It first arrives next to it as `switchboard.new` and replaces the old
+   one only once its size is right and it starts there, so a broken upload or a binary the host
+   cannot run leaves the working switchboard in place.
 4. It runs `switchboard hooks install` there, which asks first (`--yes` skips the question,
    `--no-hooks` skips the hooks).
 
@@ -60,6 +62,8 @@ Then check: `switchboard hosts check`.
   for ten minutes after the last use (ControlMaster).
 - A host that cannot be reached is marked `offline` in the title and tried again after 30
   seconds; the other hosts are not held up.
+- A request that gets no answer within 20 seconds fails with "no answer in time". It may still
+  have been carried out on the host, so look before you repeat it.
 - ssh must work without a password prompt, for example with a key in your ssh agent.
 
 ## Hosts and guests

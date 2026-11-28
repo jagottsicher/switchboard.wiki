@@ -33,6 +33,10 @@ Archives and `go install` do not create the short name; see
 - Look into `hook.log` in the state directory (`~/.local/state/switchboard/hook.log`).
 - `unknown` while one of the agent's menus (`/config`, `/model`) is open is expected.
 - Codex runs new hooks only after you trusted them under `/hooks`.
+- `hooks install` says the settings `changed in the meantime`: the agent wrote them while the
+  question was open. Run it again.
+- `--command … must run switchboard or swb with the argument hook`: give the path of the binary
+  followed by ` hook`.
 
 ### The status is `idle` although the agent works, or the other way round
 
@@ -48,6 +52,17 @@ agent's status line is switchboard's (`hooks install`). A `statusLine` in a proj
 wins over the user settings.
 
 ## Overview
+
+### `… has no window N; nothing was typed`
+
+The window switchboard knows for the session does not exist any more, for example because the
+agent now runs in another window. Pass the right one with `-w`; once the agent reports through
+its hooks again, switchboard knows the new window.
+
+### `… was chosen, but the input line holds unsent text`
+
+The dialog was answered, but text you left in the agent's input line kept switchboard from typing
+yours, so the two did not go out together. Attach and send or clear the draft.
 
 ### `the interactive overview needs a terminal`
 
@@ -82,6 +97,11 @@ the current dialog.
 - The binary must be in the `PATH` of a non-interactive shell there, or set `binary`.
 - Both ends need the same version; `hosts install HOST` brings the host up to date.
 - A host that failed is tried again after 30 seconds.
+
+### `no answer in time; the request may still have been carried out there`
+
+The host did not answer within 20 seconds. The request may have run anyway, so look (for example
+with `peek`) before you repeat a `send` or start an agent again.
 
 ### `the switchboard there is too old for this; update it`
 
@@ -125,6 +145,8 @@ The guest connected without a terminal (`ssh -T`, or a command). Connect with pl
 ### The server does not start
 
 - `guests.toml … may be changed by other users`: `chmod go-w ~/.config/switchboard/guests.toml`.
+- `… other users may write to its directory`: `chmod go-w ~/.config/switchboard`.
+- `… belongs to another user`: the file must belong to the user the server runs as.
 - `… may be read by other users` for the host key: `chmod 600` on it.
 - `address already in use`: another program uses the port; set another with `--listen`.
 - `already runs (PID …)`: one server per user is enough.

@@ -19,7 +19,10 @@ The digit is sent without Enter, as you would press it yourself.
 
 - **After "No" in a permission dialog**, the text tells the agent what to do instead.
   switchboard sends the choice, waits until the agent shows its empty input line, and then types
-  the text as the next prompt.
+  the text as the next prompt. If text you left unsent stands in the input line, switchboard
+  does not type its text, so that the two do not go out as one prompt; it says that the choice was
+  sent and the text was not. The grey suggestion of an empty input line (`Try "…"`) does not
+  count.
 - **"Type something."** in a question opens a text field. switchboard types the text only when
   the screen shows the same question with the selection on that choice, and presses Enter only
   when the field shows the text exactly as typed. For this choice, `y` asks for the text too.

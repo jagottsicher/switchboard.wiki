@@ -60,13 +60,15 @@ switchboard guests log                      # what guests did
 ```
 
 Guests and shares live in `~/.config/switchboard/guests.toml`, which the commands maintain. You
-may edit it by hand; it must not be writable by other users, or the server refuses it.
+may edit it by hand. It must belong to you, and neither it nor its directory may be writable by
+other users (write access for your own group is fine); otherwise the server refuses it.
 
 ## Changes apply at once
 
 - `unshare` hides the session from connected guests at their next refresh.
 - A guest who loses the right to attach is detached; the session keeps running.
-- `guests remove` disconnects the guest with a message.
+- `guests remove` disconnects the guest with a message, also a connection without an overview
+  (`ssh -N`).
 - While `guests.toml` cannot be read (for example because of a typo), nobody gets in and connected
   guests can do nothing; fix the file and it applies again.
 
@@ -134,7 +136,7 @@ or `switchboard serve --ssh --listen 100.64.0.1:2222`.
 | `connect`, `disconnect` | a guest connected (with address and ssh client) or left (with duration) |
 | `rejected` | a connection offered only unknown keys (with their fingerprints) |
 | `refused` | a guest asked for something the server does not offer (command, sftp, forwarding, no terminal) |
-| `denied` | a guest tried something the share does not allow |
+| `denied` | a guest tried something the share does not allow, also when the overview refused it itself |
 | `send` | text a guest typed into a session |
 | `answer` | a dialog choice a guest picked, with its text |
 | `attach`, `detach` | a guest attached to or left a session |
@@ -150,7 +152,9 @@ When guests come through a jump host or a tunnel, the address is that of the jum
 - local and remote port forwarding, agent forwarding, X11,
 - environment variables from the client (except the terminal type),
 - sessions without a terminal (`ssh -T`),
-- more than 64 connections at once and more than 4 sessions per connection.
+- more than 64 guest connections at once and more than 4 sessions per connection,
+- connections that do not authenticate within 10 seconds. Only 16 may wait at a time; when a new
+  one comes, the oldest is dropped, so silent connections cannot keep guests out.
 
 Clients that stop answering are disconnected after a while, so they do not stay listed as
 connected.

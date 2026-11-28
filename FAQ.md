@@ -30,7 +30,7 @@ inside WSL.
 It relies only on POSIX facilities (pseudo terminals, sessions and process groups, signals) and on
 GNU screen, and the shell commands it runs on other hosts are plain POSIX sh. Starting agents with
 `n` runs the command through your login shell with `-lc`, which works with sh, bash, zsh, dash,
-ksh and fish.
+ksh and fish; csh and tcsh, which take `-l` only on its own, get `-c`.
 
 ### Can two people use the same session at once?
 

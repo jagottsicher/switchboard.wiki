@@ -42,6 +42,10 @@ It shows what it is going to change, asks, writes a backup and merges the hooks 
 settings (`~/.claude/settings.json`, or `$CLAUDE_CONFIG_DIR/settings.json`). Existing hooks and
 settings stay; running it again replaces older switchboard entries instead of adding duplicates.
 
+- If the settings file changes while `hooks install` asks, for example because the agent wrote
+  it, nothing is written; run the command again.
+- `--command` sets another hook command. It must run `switchboard` or `swb` with the argument
+  `hook` (any path, quoted if needed), so that later runs recognize the entries.
 - `switchboard hooks print` shows the settings without changing anything.
 - `switchboard hooks uninstall` removes them again.
 - Running agents usually pick up the change on their own; otherwise restart them.

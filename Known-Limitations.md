@@ -23,5 +23,15 @@
   hosts can only be shared by running the server there as well.
 - When guests come through a jump host or a tunnel, the guest log shows the address of the jump
   host or the tunnel, not that of the guest.
+- `hosts install` maps `uname -sm` to a platform. NetBSD on 64-bit ARM reports `evbarm` and
+  FreeBSD on ARMv7 reports `arm`; for them it says it does not know the architecture. Install from
+  the release archive there.
+- A hardcopy is read as UTF-8 only if all of it is valid UTF-8. A single other byte on the screen
+  makes switchboard read the whole screen as Latin-1; the agent is then not recognized and its
+  dialog cannot be answered until that line is gone.
+- With screen 4.09, a text outside Latin-1 cannot be answered into a "Type something." field,
+  because the hardcopy does not show it as typed; switchboard stops before submitting it.
+- When you rename a session a guest is attached to, the attach goes on until the guest detaches,
+  even if the new name is not shared.
 - The integration with Codex, Gemini CLI and aider follows their documentation and has not yet
   been tried with each of them running.

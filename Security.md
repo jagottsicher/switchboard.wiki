@@ -38,12 +38,16 @@ output, which may contain secrets.
   its requests; `attach` gives the terminal itself, where `Ctrl-a c` opens a shell. Both amount to
   running commands as you. Only `view` is read-only, and it still shows whatever is on the screen,
   including secrets.
-- **Keys only.** Public key authentication with the keys in `guests.toml`; the file is refused if
-  others may write it, and nobody gets in while it cannot be read. The identity is read from the
+- **Keys only.** Public key authentication with the keys in `guests.toml`. The file must belong
+  to you and must not be writable by other users, nor its directory; nobody gets in while it
+  cannot be read. The identity is read from the
   key that was proven during the handshake, not from a key that was merely offered.
 - **Nothing but the overview.** Commands, subsystems, forwarding, client environment variables and
   sessions without a terminal are refused. Every request is checked against the current shares.
-- **Everything is recorded** in `guests.jsonl` (mode 0600).
+- **Everything is recorded** in `guests.jsonl` (mode 0600), refusals included. If the log cannot
+  be written, the server reports it in its own log.
+- **Silent connections cannot keep guests out.** Connections that have not authenticated have 10
+  seconds and a small pool of their own.
 - **The host key is yours to vouch for.** Tell guests its fingerprint on another channel.
 - **Run it as yourself, never as root**, and expose its port only as far as needed, for example
   only on a VPN address.
