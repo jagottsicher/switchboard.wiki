@@ -1,0 +1,200 @@
+Every command has `--help`. `swb` is the same program under a shorter name. `SESSION` is the full
+screen ID (`12345.api`), the PID, or a unique name, with `HOST:` in front for a configured host.
+
+## Overview of all commands
+
+```sh
+switchboard                                     # the interactive overview
+switchboard list [-a] [--json] [--all|--host H] # sessions with agent status
+switchboard peek SESSION [-n 40] [-w WINDOW]    # last lines of a screen, without attaching
+switchboard send SESSION "text" [--no-enter]    # type text and press Enter; "-" reads stdin
+switchboard answer SESSION [CHOICE] [-t TEXT]   # answer a dialog by the label of a choice
+switchboard attach SESSION                      # screen -x; detach with Ctrl-a d
+switchboard history SESSION [-n 20]             # when the agent worked, waited and was idle
+switchboard new NAME [-C DIR] -- COMMAND...     # start an agent in a new detached session
+switchboard notify [--status S] "text"          # report status and message from a session
+switchboard notifications test                  # send a test alert to every channel
+switchboard hooks print|install|uninstall       # manage the agent hooks
+switchboard hosts check                         # check the configured hosts
+switchboard hosts install HOST                  # install switchboard and its hooks on a host
+switchboard guests [add|remove|list|log]        # guests of the SSH server
+switchboard share SESSION GUEST... [--allow A]  # share sessions: view, send or attach
+switchboard unshare SESSION [GUEST...]          # take shares back
+switchboard serve --ssh [--listen ADDR]         # the SSH server for guests
+switchboard --version
+```
+
+## Sessions
+
+### `list`
+
+| Flag | Meaning |
+|---|---|
+| `-a`, `--agents` | only sessions with agents |
+| `--all` | this machine and all configured hosts |
+| `--host H` | only this configured host (repeatable) |
+| `--json` | JSON output for scripts |
+
+Sessions that need attention come first. Status values are explained in
+[[Agent Status and Hooks]].
+
+### `peek SESSION`
+
+| Flag | Meaning |
+|---|---|
+| `-n`, `--lines N` | number of lines; `0` = all, including the scrollback (default 40) |
+| `-w`, `--window N` | screen window (default: the window the agent reported, else 0) |
+
+### `send SESSION [TEXT...]`
+
+Types the text and presses Enter; several words are joined with spaces. With `-` as the text, it
+reads standard input. Without text, only Enter is sent. Characters screen interprets (`\`, `^`,
+`$`) are escaped and long text is sent in chunks.
+
+| Flag | Meaning |
+|---|---|
+| `--no-enter` | do not press Enter |
+| `-w`, `--window N` | screen window |
+
+### `answer SESSION [CHOICE...]`
+
+Without a choice it prints the question and the choices. With one it picks the choice with
+exactly that label. See [[Answering Dialogs]].
+
+| Flag | Meaning |
+|---|---|
+| `-t`, `--text TEXT` | text that goes with the choice |
+| `-w`, `--window N` | screen window |
+
+### `attach SESSION`
+
+Attaches with `screen -x` (or `ssh -t HOST screen -x` for a remote session). `Ctrl-a d` detaches.
+
+### `history SESSION`
+
+| Flag | Meaning |
+|---|---|
+| `-n`, `--lines N` | number of entries; `0` shows all (default 20) |
+
+### `new NAME [-C DIR] -- COMMAND [ARGS...]`
+
+Starts the command in a new detached screen session named `NAME` and marks it as an agent.
+
+```sh
+switchboard new api -C ~/src/api -- your-agent --resume
+switchboard new build -- make watch
+```
+
+## Status and alerts
+
+### `notify [--status STATUS] [TEXT...]`
+
+Reports the status of the agent in the current screen session, see [[Other Agents]].
+
+| Flag | Meaning |
+|---|---|
+| `--status S` | `working`, `waiting`, `idle`, `exited` or `unknown` |
+| `--session ID` | screen session (default: `$STY`) |
+| `--window W` | screen window (default: `$WINDOW`) |
+
+### `notifications test`
+
+Sends a test alert to every channel configured in `[notify]` and reports what failed.
+
+### `hooks print`, `hooks install`, `hooks uninstall`
+
+| Flag | Meaning |
+|---|---|
+| `--agent A` | `claude` (default), `codex`, `gemini` or `aider` |
+| `--command CMD` | hook command (default: absolute path of switchboard + ` hook`); `print` and `install` |
+| `--settings FILE` | settings file (default: the agent's user settings); `install` and `uninstall` |
+| `-y`, `--yes` | do not ask; `install` and `uninstall` |
+
+`install` shows the change, asks, writes a backup and merges; running it again replaces older
+switchboard entries. See [[Agent Status and Hooks]].
+
+### `hook` and `statusline`
+
+Called by the agents, not by you: `hook` stores a hook event, `statusline` stores the usage limits
+and prints the status line (`--then COMMAND` runs your previous status line command with the same
+input).
+
+## Hosts
+
+### `hosts check`
+
+Connects to every configured host, starts switchboard there and lists its sessions, reporting
+for each host whether this works.
+
+### `hosts install HOST`
+
+Installs switchboard on `HOST` through ssh: this binary if the platform is the same, otherwise
+the release of the same version for that platform, checked against the release checksums. Then it
+runs `hooks install` there.
+
+| Flag | Meaning |
+|---|---|
+| `--no-hooks` | do not set up the hooks |
+| `-y`, `--yes` | set up the hooks without asking |
+
+See [[Several Hosts]].
+
+### `serve --stdio`
+
+The remote end that another switchboard starts through ssh. You never run it by hand.
+
+## Guests
+
+See [[Guests]] for the full picture.
+
+### `serve --ssh`
+
+Runs the SSH server for guests until it is stopped.
+
+| Flag | Meaning |
+|---|---|
+| `--listen ADDR` | address, such as `:2222` or `100.64.0.1:2222` (default: `[guests] listen`, else `:2222`) |
+
+### `guests` and `guests list`
+
+Shows whether the server runs, its address and host key fingerprint, and every guest with the
+number of keys, the shares and the current connections.
+
+### `guests add NAME [KEYFILE|-]`
+
+Adds the public keys in `KEYFILE` (`-` for standard input) to the guest, creating the guest if
+needed. Lines in the format of `authorized_keys`, without options.
+
+| Flag | Meaning |
+|---|---|
+| `--github USER` | take the keys from `https://github.com/USER.keys` |
+
+```sh
+switchboard guests add anna anna_ed25519.pub
+switchboard guests add tom --github tom-codes
+ssh-add -L | switchboard guests add me-laptop -
+```
+
+### `guests remove NAME`
+
+Removes the guest and its shares. A connected guest is disconnected.
+
+### `guests log`
+
+| Flag | Meaning |
+|---|---|
+| `-n`, `--lines N` | number of entries (default 50) |
+
+### `share SESSION GUEST... [--allow view|send|attach]`
+
+`SESSION` is a session name without the PID, or a pattern such as `'api-*'`. Sharing again changes
+the access. `--allow` defaults to `view`.
+
+```sh
+switchboard share payments-api anna --allow send
+switchboard share 'api-*' anna tom
+```
+
+### `unshare SESSION [GUEST...]`
+
+Removes the shares of `SESSION`, written exactly as shared, for the given guests or for everyone.

@@ -1,0 +1,138 @@
+## Installation
+
+### The version is wrong after installing a package
+
+`switchboard --version` shows `0.0.0` or a self-built version: an older binary, for example in
+`~/.local/bin` or `~/go/bin`, comes before `/usr/bin` in your `PATH`.
+
+```sh
+which -a swb switchboard                         # shows every copy in PATH order
+rm ~/.local/bin/swb ~/.local/bin/switchboard     # only the copies outside /usr/bin
+rm -f ~/go/bin/switchboard
+hash -r
+switchboard --version
+switchboard hooks install                        # the hooks still point to the removed binary
+```
+
+Also remove or fix `binary = "~/.local/bin/switchboard"` for hosts in `config.toml` that now use
+the package.
+
+### `swb: command not found`
+
+Archives and `go install` do not create the short name; see
+[Installation](Installation#the-short-name-swb).
+
+## Status
+
+### Agents show no status, or `unknown`
+
+- Run `switchboard hooks install` on the machine where the agent runs, and restart the agent if it
+  does not pick up the change.
+- The hooks contain the absolute path of the binary. After moving or replacing switchboard, run
+  `hooks install` again; otherwise every hook call fails.
+- Look into `hook.log` in the state directory (`~/.local/state/switchboard/hook.log`).
+- `unknown` while one of the agent's menus (`/config`, `/model`) is open is expected.
+- Codex runs new hooks only after you trusted them under `/hooks`.
+
+### The status is `idle` although the agent works, or the other way round
+
+A hook event wins for five seconds, then the screen. After an interrupt with Esc there is no hook
+event, so only the screen tells. The screen recognition was tested with Claude Code 2.1; other
+versions may need adjustments. Please open an issue with a `switchboard peek SESSION -n 0` of the
+screen.
+
+### No usage limits in the session view
+
+Only for subscription accounts, only after the first response in a session, and only if the
+agent's status line is switchboard's (`hooks install`). A `statusLine` in a project's own settings
+wins over the user settings.
+
+## Overview
+
+### `the interactive overview needs a terminal`
+
+Over ssh, use `ssh -t host switchboard`.
+
+### Box-drawing characters look garbled
+
+screen 4.09 stores only the low byte of each character in a hardcopy. Latin-1 characters come out
+right, other symbols do not. screen 5 does not have this problem.
+
+### `PgUp` shows only a few lines
+
+screen keeps 100 lines of scrollback by default. Put `defscrollback 10000` into `~/.screenrc`; it
+applies to windows opened afterwards.
+
+### A dialog cannot be answered
+
+See [Answering Dialogs](Answering-Dialogs#what-cannot-be-answered-from-switchboard). Attach with
+`enter` and answer it there.
+
+### `Answering … failed: the dialog changed`
+
+The screen no longer showed the dialog you confirmed, so nothing was sent. Look again and answer
+the current dialog.
+
+## Hosts
+
+### A host is `offline`
+
+- `switchboard hosts check` tells what fails for each host.
+- ssh must work without a password prompt: try `ssh -o BatchMode=yes HOST true`.
+- The binary must be in the `PATH` of a non-interactive shell there, or set `binary`.
+- Both ends need the same version; `hosts install HOST` brings the host up to date.
+- A host that failed is tried again after 30 seconds.
+
+### `the switchboard there is too old for this; update it`
+
+The remote switchboard does not know a newer operation. Install the same version on both ends.
+
+## Notifications
+
+- `switchboard notifications test` reports what failed for each channel.
+- Problems with real alerts go to `hook.log`.
+- `desktop` does not work under WSL; use ntfy.
+- An older switchboard refuses a configuration with unknown settings; update it first.
+
+## Guests
+
+### The guest gets `Permission denied (publickey)`
+
+- `switchboard guests` shows whether the guest exists and how many keys it has.
+- `switchboard guests log` lists rejected connections with the fingerprints of the offered keys;
+  compare them with `ssh-keygen -lf KEY.pub` on the guest's side.
+- With many keys in the ssh agent, the server may give up before the right one comes (6 attempts);
+  the guest can pick the key with `ssh -i KEY -o IdentitiesOnly=yes`.
+
+### ssh warns that the host identification has changed
+
+The host key file `~/.config/switchboard/ssh_host_ed25519_key` was removed or replaced, so a new
+one was created. Tell the guest the new fingerprint (`switchboard guests`) and let them remove the
+old entry with `ssh-keygen -R "[your-machine]:2222"`.
+
+### The guest sees no sessions
+
+- A share names the session **without the PID**: `payments-api`, not `52310.payments-api`.
+  `switchboard share` prints the running sessions that match.
+- A server started as a service may see other sessions than you if `SCREENDIR` or `XDG_*`
+  directories differ; see [Guests](Guests#running-the-server-permanently).
+
+### `this server shows the overview and needs a terminal`
+
+The guest connected without a terminal (`ssh -T`, or a command). Connect with plain
+`ssh -p 2222 host`, or `ssh -t`.
+
+### The server does not start
+
+- `guests.toml … may be changed by other users`: `chmod go-w ~/.config/switchboard/guests.toml`.
+- `… may be read by other users` for the host key: `chmod 600` on it.
+- `address already in use`: another program uses the port; set another with `--listen`.
+- `already runs (PID …)`: one server per user is enough.
+- `must not run as root`: start it as the user whose sessions it shares.
+
+## Still stuck?
+
+Open an [issue](https://github.com/jagottsicher/switchboard/issues) with the output of
+`switchboard --version`, what you did and what happened. Leave out secrets and the contents of
+screens you do not want to share. Security problems go through the private channel described in
+[[Security]].

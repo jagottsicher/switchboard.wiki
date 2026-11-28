@@ -1,0 +1,45 @@
+## Configuration (`$XDG_CONFIG_HOME/switchboard`, default `~/.config/switchboard`)
+
+| File | Content |
+|---|---|
+| `config.toml` | your settings, see [[Configuration]] |
+| `guests.toml` | guests and shares, maintained by `guests` and `share` (mode 0600) |
+| `ssh_host_ed25519_key` | host key of the SSH server for guests, created on first start (mode 0600) |
+
+## State (`$XDG_STATE_HOME/switchboard`, default `~/.local/state/switchboard`, mode 0700)
+
+| Path | Content |
+|---|---|
+| `sessions/` | one record per screen session: status, message, window, directory, usage limits |
+| `events/` | the hook and `notify` events of each session (JSON lines, rotated at 1 MB), the source of the history |
+| `hook.log` | problems of the hooks and of alerts |
+| `guests.jsonl` | the audit log of the guests (rotated at 4 MB to `guests.jsonl.1`) |
+| `guests/` | which guests are connected and whether the server runs; files of a server that died are removed |
+
+Records and event logs of sessions that no longer exist are cleaned up when sessions are listed.
+
+## Runtime
+
+| Path | Content |
+|---|---|
+| `$XDG_RUNTIME_DIR/switchboard/` (or `/tmp/switchboard-UID/`) | ssh control sockets for remote hosts (mode 0700) |
+| a private directory under `$XDG_RUNTIME_DIR` (or the system temp directory) | a screen hardcopy while it is read; removed right after (mode 0700) |
+
+## Files switchboard changes outside its own directories
+
+Only after asking, and with a backup next to the file:
+
+| File | Changed by |
+|---|---|
+| `~/.claude/settings.json` (or `$CLAUDE_CONFIG_DIR/settings.json`) | `hooks install` / `hooks uninstall` |
+| `~/.codex/hooks.json` (or `$CODEX_HOME/hooks.json`) | `hooks install --agent codex` |
+| `~/.gemini/settings.json` | `hooks install --agent gemini` |
+| the binary path on a remote host | `hosts install` |
+
+## Installed by the packages
+
+| Path | Content |
+|---|---|
+| `/usr/bin/switchboard`, `/usr/bin/swb` | the program and its short name |
+| `/usr/share/doc/switchboard/` | README and SECURITY.md |
+| `/usr/lib/systemd/user/switchboard-guests.service` | the SSH server for guests as a user service, not enabled |

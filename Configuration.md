@@ -1,0 +1,101 @@
+switchboard works without any configuration. Settings go into
+`$XDG_CONFIG_HOME/switchboard/config.toml`, by default `~/.config/switchboard/config.toml`. The
+file is optional; a setting switchboard does not know is an error, so typos do not go unnoticed.
+If the file cannot be read, the overview still starts with this machine only and shows the error.
+
+## Full example
+
+```toml
+# Other machines whose sessions the overview shows. See "Several Hosts".
+[[host]]
+name = "agents"                       # name in switchboard, as in agents:SESSION
+ssh = "agents.example.org"            # host alias for ssh; defaults to name
+binary = "~/.local/bin/switchboard"   # switchboard on that machine; defaults to switchboard
+
+[[host]]
+name = "gpu"                          # ssh alias "gpu", switchboard in its PATH
+
+# Alerts when an agent waits for you or has finished. See "Notifications".
+[notify]
+on = ["waiting", "done"]              # which changes alert; this is the default
+delay = "10s"                         # alert only if still waiting or done then
+bell = true                           # the overview rings the terminal bell
+desktop = true                        # desktop notification on the agent's machine
+ntfy = "https://ntfy.sh/your-topic"   # push message through ntfy
+ntfy_token = "tk_..."                 # access token for a protected topic
+command = "my-alert"                  # any command, run with sh -c
+
+# What n in the overview starts. See "Interactive Overview".
+[start]
+command = "claude --resume"           # run through the login shell; defaults to claude
+
+# The SSH server for guests. See "Guests".
+[guests]
+listen = ":2222"                      # address and port; this is the default
+```
+
+## Reference
+
+### `[[host]]`
+
+| Key | Default | Meaning |
+|---|---|---|
+| `name` | required | name in switchboard; no colons, spaces or leading dash; unique |
+| `ssh` | `name` | host alias for `ssh`; `~/.ssh/config` applies |
+| `binary` | `switchboard` | path of switchboard on the host; `~/` is the home directory there |
+
+### `[notify]`
+
+| Key | Default | Meaning |
+|---|---|---|
+| `on` | both | `"waiting"`, `"done"` or both |
+| `delay` | `"10s"` | Go duration such as `"30s"` or `"2m"`; `"0s"` alerts at once |
+| `bell` | `false` | the overview rings the bell |
+| `desktop` | `false` | `notify-send` (Linux) or the notification center (macOS) |
+| `ntfy` | none | http or https URL of an ntfy topic |
+| `ntfy_token` | none | token for a protected topic |
+| `command` | none | command run with `sh -c`, with `SWITCHBOARD_*` variables |
+
+### `[start]`
+
+| Key | Default | Meaning |
+|---|---|---|
+| `command` | `claude` | command for new agents, run through the login shell of the host |
+
+### `[guests]`
+
+| Key | Default | Meaning |
+|---|---|---|
+| `listen` | `":2222"` | address of the SSH server for guests, such as `"100.64.0.1:2222"` |
+
+## guests.toml
+
+Guests and shares are kept in a file of their own, `~/.config/switchboard/guests.toml`, which
+`switchboard guests` and `switchboard share` maintain:
+
+```toml
+[[guest]]
+name = "anna"
+keys = ["ssh-ed25519 AAAAC3Nza... anna@laptop"]
+
+[[share]]
+session = "payments-api"   # screen session name, or a pattern such as "api-*"
+guest = "anna"
+allow = "send"             # view, send or attach
+```
+
+- Guest names: 1 to 32 lower-case letters, digits, dots, dashes or underscores.
+- A key belongs to one guest only; keys are given without `authorized_keys` options.
+- The file must not be writable by other users (mode 0600 when written by switchboard).
+- The server reads it again whenever it changes.
+
+## Environment variables
+
+| Variable | Effect |
+|---|---|
+| `XDG_CONFIG_HOME` | where `switchboard/config.toml`, `guests.toml` and the host key live |
+| `XDG_STATE_HOME` | where the state directory lives |
+| `XDG_RUNTIME_DIR` | where the ssh control sockets for remote hosts live |
+| `SCREENDIR` | screen's socket directory, as for screen itself |
+| `CLAUDE_CONFIG_DIR`, `CODEX_HOME` | where `hooks install` finds the agent's settings |
+| `STY`, `WINDOW` | set by screen; tell `hook` and `notify` which session they run in |

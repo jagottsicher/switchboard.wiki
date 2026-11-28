@@ -1,0 +1,1 @@
+[switchboard](https://github.com/jagottsicher/switchboard) · [README](https://github.com/jagottsicher/switchboard#readme) · [Releases](https://github.com/jagottsicher/switchboard/releases) · [Issues](https://github.com/jagottsicher/switchboard/issues) · AGPL-3.0

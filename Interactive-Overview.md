@@ -1,0 +1,103 @@
+Run `switchboard` (or `swb`) without a command. Over ssh, use `ssh -t host switchboard`; without
+a terminal the overview refuses to start.
+
+## Layout
+
+```
+switchboard · 8 sessions · 2 waiting (tab) · guests: anna (payment-gateway)     ← title
+  SESSION                    STATUS   AGE   SCREEN    MESSAGE / DIRECTORY        ← list
+› 41207.billing-api          waiting  4s    detached  Do you want to proceed?
+  agents:8812.inventory-svc  waiting  52s   detached  Do you want to create ReorderPolicy.java?
+  …
+── 41207.billing-api · window 0 · 5h 84% · 7d 61% · pgup scroll · h history ───  ← session view
+⏺ Line items are rounded before they are summed now, and the new test passes.
+ …
+1-3 answer  enter attach  s send  n new  / filter  a agents  q quit  (back: Ctrl-a d)  ← keys
+```
+
+- **Title:** number of sessions, how many agents wait (`tab` jumps to them), active filter,
+  hosts that are offline, and the [[Guests]] connected to this machine with the session each one
+  looks at.
+- **List:** all sessions of this machine and of the [configured hosts](Several-Hosts). Agents
+  that wait come first, then working and idle ones, plain screen sessions last. `agents:` in
+  front of a name means the session runs on the host `agents`. The list takes at most two fifths
+  of the terminal and scrolls.
+- **Columns:** `STATUS` (see [[Agent Status and Hooks]]), `AGE` of the last report, `SCREEN`
+  (`attached`, `detached`, `multi`, `dead`), and the agent's message or its directory.
+- **Session view:** the live screen of the selected session, or its history (`h`). Its title
+  shows the window, the [usage limits](Agent-Status-and-Hooks#usage-limits) of the agent's
+  account (orange from 80 %, red from 90 %), and hints for scrolling.
+- **Key line:** the keys that work for the selected session, or a status message.
+
+The overview refreshes every two seconds.
+
+## Keys
+
+| Key | Action |
+|---|---|
+| `↑`/`↓`, `k`/`j` | select a session |
+| `g`/`G`, `home`/`end` | first or last session |
+| `tab`/`shift+tab` | next or previous agent that waits for you, on any host |
+| `enter` | attach with `screen -x`; `Ctrl-a d` brings you back |
+| `PgUp`/`PgDn` | scroll the session view into the scrollback and back; `esc` returns to the live screen |
+| `s` | type a line and send it with Enter; an empty line sends only Enter |
+| `1`–`9` | answer the dialog of a waiting agent, see [[Answering Dialogs]] |
+| `h` | switch the session view between screen and history |
+| `n` | start a new agent on the host of the selected session |
+| `/` | filter by name, status, directory or message; `esc` clears it |
+| `a` | only agents, or all sessions |
+| `r` | refresh now (not shown in the key line) |
+| `q`, `Ctrl-c` | quit |
+
+Keys typed quickly over a slow connection may arrive together; the overview handles each of them
+as a command of its own, and a digit always needs a confirmation of its own.
+
+## Scrolling
+
+`PgUp` pauses the session view and shows older lines from the scrollback; the title says how many
+lines up you are. `PgDn` back to the end, or `esc`, makes it follow the session live again.
+
+## History
+
+`h` replaces the screen with the history of the selected agent, the same as
+`switchboard history`:
+
+```
+14:02:11      working    1m32s  Read, Bash ×2, Edit
+14:03:43      waiting      12s  Permission requested: Bash
+14:03:55      working    2m10s  Bash, Edit
+14:06:05      idle       4m06s+
+```
+
+Each line is a stretch of time in one status: when it began, how long it lasted (`+` while it
+still lasts), and the tools used or the question asked. It is built from the hook and `notify`
+events of the session (the latest 2000), so changes that send no event, such as an interrupt
+with Esc, are missing. The event log is removed when the session ends.
+
+## Starting agents
+
+`n` asks for a directory and suggests the parent directory of the selected agent, so you only add
+the repository name. The agent starts on the host of the selected session:
+
+- the session is named after the directory (`~/src/billing.api` → `billing-api`, or
+  `billing-api-2` if taken),
+- the command runs through the login shell of that host, so the `PATH` is the one of a terminal,
+- `~` is the home directory on that host,
+- the new session is selected as soon as it appears.
+
+The command is `claude` unless you set another in the [[Configuration]]:
+
+```toml
+[start]
+command = "claude --resume"
+```
+
+## Bell
+
+With `bell = true` in `[notify]`, the overview rings the terminal bell when an agent on any shown
+host starts to wait or finishes its turn. See [[Notifications]].
+
+## In a guest's overview
+
+Guests see the same overview with fewer keys: only the shared sessions of one machine, no `n`, and
+`s`, `1`–`9` and `enter` only where the share allows them. See [[Guests]].
