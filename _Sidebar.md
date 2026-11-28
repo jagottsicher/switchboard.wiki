@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/wiki/jagottsicher/switchboard/images/switchboard-logo-320.png" alt="switchboard" width="160">
+
 **[[switchboard|Home]]**
 
 **Getting started**

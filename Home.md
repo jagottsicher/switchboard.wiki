@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/wiki/jagottsicher/switchboard/images/switchboard-logo-640.png" alt="switchboard" width="280"></p>
+
 **switchboard** is a control room for coding agents running in GNU screen sessions. It lists your
 sessions with the status of their agents, shows their screens without attaching, types input into
 them, answers their dialogs, alerts you when an agent needs you, and attaches with `screen -x`
