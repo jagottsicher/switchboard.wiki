@@ -1,4 +1,4 @@
-> New in the next release. Until then, install the development state, see [[Installation]].
+> New in v0.4.0.
 
 The agents in your sessions can work together instead of side by side. A backend agent tells the
 frontend agent that the new endpoint is ready and sends the API description along; a coordinating
