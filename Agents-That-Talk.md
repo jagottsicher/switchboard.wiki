@@ -101,6 +101,49 @@ prompt, which you can answer from the overview as any other dialog.
 `switchboard mcp uninstall` removes it again. The agent must run inside a screen session, and a
 running agent picks up a new MCP server only after a restart.
 
+## Agents on different hosts
+
+> New in v0.5.0.
+
+Teams can span the hosts switchboard knows (see [[Several Hosts]]). Name a session of another
+host as `HOST:SESSION`, with the host name from the configuration:
+
+```sh
+switchboard team add release api-gateway build:'web-*' --allow talk
+```
+
+Messages between hosts go through a **relay** on the machine that reaches all hosts, usually the
+one where you run the overview. The overview relays while it is open; `switchboard talk relay`
+keeps it going without the overview, and the packages bring it as a systemd user service:
+
+```sh
+systemctl --user enable --now switchboard-relay
+```
+
+Every few seconds, the relay fetches the messages waiting on each host, checks them against the
+teams of its own machine, puts each into the receiver's mailbox on its host and only then removes
+it from the sender's host. It also tells every host which agents of the other hosts its agents may
+see, so `list_agents` shows them as `build:52310.web-shop`. A message to another host is queued
+at once and arrives a few seconds later; the receiver is woken as for a local message, and an
+answer with `reply_to` finds the way back on its own.
+
+| Topic | How it works |
+|---|---|
+| Who decides | the teams of the relay's machine, for talking and for waking; teams on the hosts only decide between their own sessions |
+| Name of the relay's machine | `[talk] name` in its configuration, or its host name; see [[Configuration]] |
+| Sender's host | stamped by the relay from the host it fetched the message from; an agent cannot claim another host |
+| Host offline | messages wait and are tried again; after 24 hours they come back to the sender with a note |
+| Session ended, or no team allows it | the message comes back to the sender at once, with the reason |
+| Host with an older switchboard | messages come back with a note; the relay says once that the host needs an update |
+| Connection lost after delivery | the relay may deliver again; the receiver drops what it already has |
+| `see` across hosts | status, current message and directory; screen and history stay on their host |
+| Files | 8 MB together per message to another host |
+| Stop | `switchboard talk pause` on the relay's machine stops all messages between hosts |
+
+Every host needs a switchboard of the same version, with `hooks install` and `mcp install` done
+there. Use one relay for a group of hosts: if two machines list each other and both relay, set
+`relay = false` in `[talk]` on all but one.
+
 ## What teams protect
 
 Teams, limits and the log guard against mistakes, loops and careless instructions. They do not
@@ -117,6 +160,7 @@ switchboard talk send SESSION TEXT [--file F]   # a message from a shell
 switchboard talk inbox [--all] [--keep]         # the messages of this session (inside screen)
 switchboard talk log [-n 50] [--session ID]     # messages, refusals, wakes, pauses
 switchboard talk pause | resume                 # stop or allow all of it
+switchboard talk relay [--interval 3s] [--once] # carry messages between hosts
 switchboard mcp install | uninstall [--agent A] # set up the tools for an agent
 switchboard mcp                                 # the MCP server itself; the agent starts it
 ```

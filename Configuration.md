@@ -36,6 +36,11 @@ colors = true                         # with its colors; this is the default
 # The SSH server for guests. See "Guests".
 [guests]
 listen = ":2222"                      # address and port; this is the default
+
+# Agents on different hosts. See "Agents That Talk".
+[talk]
+name = "laptop"                       # this machine in teams, as laptop:SESSION; defaults to the host name
+relay = true                          # the overview relays between hosts; this is the default
 ```
 
 ## Reference
@@ -99,6 +104,13 @@ allow = "send"             # view, send or attach
 - The file must not be writable by other users (mode 0600 when written by switchboard).
 - The server reads it again whenever it changes.
 
+### `[talk]`
+
+| Key | Default | Meaning |
+|---|---|---|
+| `name` | short host name | name of this machine among the hosts of the relay; no colons or spaces |
+| `relay` | `true` | the overview relays messages between hosts while it runs; `false` leaves it to `switchboard talk relay` |
+
 ## teams.toml
 
 Teams of agents that see each other and talk, maintained by `switchboard team`, in
@@ -107,7 +119,7 @@ Teams of agents that see each other and talk, maintained by `switchboard team`, 
 ```toml
 [[team]]
 name = "shop"
-members = ["api-*", "web-shop"]   # session names or patterns
+members = ["api-*", "web-shop", "build:web-*"]   # session names or patterns, HOST:PATTERN for other hosts
 allow = "talk"                    # see, or talk
 wake = true                       # wake idle members for messages (default)
 ```

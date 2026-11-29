@@ -65,6 +65,10 @@ Real isolation between people needs separate users or containers. See [[Guests]]
   message is subject to their normal permissions.
 - **Limits and a stop:** answers per conversation, messages per sender, wakes per agent, message
   and file sizes, and `switchboard talk pause`. Everything is logged in `talk.jsonl`.
+- **Across hosts**, the relay decides with the teams of its own machine and stamps the host of
+  each sender itself, so an agent cannot claim another host. Anything running as the user on a
+  host can still queue messages in the name of that host's sessions, so a compromised host can
+  reach every agent its sessions may talk to.
 
 ## Supply chain
 

@@ -19,6 +19,7 @@ switchboard hosts check                         # check the configured hosts
 switchboard hosts install HOST                  # install switchboard and its hooks on a host
 switchboard team [add|remove|list]              # teams of agents that see each other and talk
 switchboard talk [send|inbox|log|pause|resume]  # messages between agents from a shell
+switchboard talk relay                          # carry messages between agents of different hosts
 switchboard mcp [install|uninstall]             # the tools for agents that talk
 switchboard guests [add|remove|list|log]        # guests of the SSH server
 switchboard share SESSION GUEST... [--allow A]  # share sessions: view, send or attach
@@ -153,7 +154,8 @@ See [[Agents That Talk]] for the full picture.
 
 ### `team add TEAM SESSION... [--allow see|talk] [--no-wake]`
 
-Creates a team or adds members. Members are session names or patterns. `--allow` defaults to
+Creates a team or adds members. Members are session names or patterns, `HOST:PATTERN` for
+sessions of another host. `--allow` defaults to
 `talk`; `--no-wake` keeps messages from waking idle members.
 
 ### `team remove TEAM [SESSION...]`, `team list`
@@ -172,6 +174,12 @@ refusals, wakes and pauses.
 ### `talk pause`, `talk resume`
 
 Stop all messages and wakes, and allow them again.
+
+### `talk relay [--interval 3s] [--once]`
+
+Carries messages between the agents of this machine and of the configured hosts until it is
+stopped, as the overview does while it runs. Only one relay runs per machine; a second one, or
+the overview, leaves it to the first. Packaged as the user service `switchboard-relay`.
 
 ### `mcp install [--agent claude|codex|gemini] [--yes] [--no-allow]`, `mcp uninstall`
 

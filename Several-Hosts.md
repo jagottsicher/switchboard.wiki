@@ -66,6 +66,11 @@ Then check: `switchboard hosts check`.
   have been carried out on the host, so look before you repeat it.
 - ssh must work without a password prompt, for example with a key in your ssh agent.
 
+## Hosts and agents that talk
+
+Agents on different hosts can talk to each other through a relay on the machine that reaches all
+hosts; see [[Agents That Talk]].
+
 ## Hosts and guests
 
 Guests of one machine see only that machine's sessions. To share sessions of another host, run

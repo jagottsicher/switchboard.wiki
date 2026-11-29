@@ -16,6 +16,9 @@
 | `hook.log` | problems of the hooks and of alerts |
 | `guests.jsonl` | the audit log of the guests (rotated at 4 MB to `guests.jsonl.1`) |
 | `talk/` | one mailbox per session: `new/` and `cur/` messages, `files/` copies of attachments |
+| `talk/outbox/` | messages to agents of other hosts, until the relay has delivered them |
+| `talk/directory.json` | the agents of other hosts this machine's agents may see, from the relay |
+| `talk/relay.lock` | held by the relay of this machine, so that only one runs |
 | `talk.jsonl` | the log of messages, refusals, wakes and pauses (rotated at 4 MB) |
 | `guests/` | which guests are connected and whether the server runs; files of a server that died are removed |
 
@@ -46,3 +49,4 @@ Only after asking, and with a backup next to the file:
 | `/usr/bin/switchboard`, `/usr/bin/swb` | the program and its short name |
 | `/usr/share/doc/switchboard/` | README and SECURITY.md |
 | `/usr/lib/systemd/user/switchboard-guests.service` | the SSH server for guests as a user service, not enabled |
+| `/usr/lib/systemd/user/switchboard-relay.service` | the relay between hosts as a user service, not enabled |
