@@ -77,8 +77,8 @@ eighth of a cell, rounded down, in orange from 80 % and in red from 90 %. A wind
 is left out.
 
 - An existing status line command keeps running: switchboard runs it with the same input and
-  passes its output through; `hooks uninstall` puts it back. Without one, the status line shows
-  the same percentages.
+  passes its output through; `hooks uninstall` puts it back. Without one, the status line stays
+  empty, as the overview shows the limits.
 - The limits come only for subscription accounts, not API keys, and only after the first response
   in a session.
 - They belong to the account, so all its sessions show the same values, updated while an agent is

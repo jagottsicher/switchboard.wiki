@@ -120,8 +120,8 @@ switchboard entries. See [[Agent Status and Hooks]].
 ### `hook` and `statusline`
 
 Called by the agents, not by you: `hook` stores a hook event, `statusline` stores the usage limits
-and prints the status line (`--then COMMAND` runs your previous status line command with the same
-input).
+and prints nothing, or with `--then COMMAND` runs your previous status line command with the same
+input and prints its output.
 
 ## Hosts
 
