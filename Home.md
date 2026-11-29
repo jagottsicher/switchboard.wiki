@@ -44,6 +44,7 @@ switchboard · 8 sessions · 2 waiting (tab) · guests: anna (payment-gateway)
 | fix something that does not work | [[Troubleshooting]] |
 | read short answers to common questions | [[FAQ]] |
 | know what does not work yet | [[Known Limitations]] |
+| see what is being built | [[Roadmap]] |
 
 ## In one minute
 
