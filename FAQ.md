@@ -3,6 +3,12 @@
 No. It builds on GNU screen and works with the sessions you already have. It does not support
 tmux, see [Why screen and not tmux](Working-with-screen#why-screen-and-not-tmux).
 
+### How does switchboard compare with herdr?
+
+Both show which of many coding agents works, is done or waits for you. herdr is a terminal
+multiplexer of its own, rebuilt around agents; switchboard is a control room on top of GNU screen
+that leaves your sessions where they are. See [[switchboard and herdr]].
+
 ### Does it run a daemon?
 
 No. The overview reads the state on demand, and remote hosts are reached through ssh only while
