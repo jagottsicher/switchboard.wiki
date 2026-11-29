@@ -72,7 +72,8 @@ An interrupt with Esc sends no event; the screen detection covers that case.
 agent runs it whenever its status line is redrawn and passes it the use of the account's usage
 limits: the five-hour window and the weekly window, with the time each one resets. switchboard
 stores them, and the overview shows them in the title of the session view, for example
-`· 5h 42% · 7d 83%`, in orange from 80 % and in red from 90 %. A window that has been reset since
+`· 5h ██▏   42% · 7d ████▏ 83%`: a bar five cells wide, each full block 20 %, the rest to an
+eighth of a cell, rounded down, in orange from 80 % and in red from 90 %. A window that has been reset since
 is left out.
 
 - An existing status line command keeps running: switchboard runs it with the same input and

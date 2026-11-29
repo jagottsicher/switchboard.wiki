@@ -9,7 +9,7 @@ switchboard · 8 sessions · 2 waiting (tab) · guests: anna (payment-gateway)  
 › 41207.billing-api          waiting  4s    detached  Do you want to proceed?
   agents:8812.inventory-svc  waiting  52s   detached  Do you want to create ReorderPolicy.java?
   …
-── 41207.billing-api · window 0 · 5h 84% · 7d 61% · pgup scroll · h history ───  ← session view
+── 41207.billing-api · window 0 · 5h ████▏ 84% · 7d ███   61% · pgup scroll · h history ───  ← session view
 ⏺ Line items are rounded before they are summed now, and the new test passes.
  …
 1-3 answer  enter attach  s send  n new  / filter  a agents  q quit  (back: Ctrl-a d)  ← keys
@@ -24,12 +24,21 @@ switchboard · 8 sessions · 2 waiting (tab) · guests: anna (payment-gateway)  
   of the terminal and scrolls.
 - **Columns:** `STATUS` (see [[Agent Status and Hooks]]), `AGE` of the last report, `SCREEN`
   (`attached`, `detached`, `multi`, `dead`), and the agent's message or its directory.
-- **Session view:** the live screen of the selected session, or its history (`h`). Its title
+- **Session view:** the live screen of the selected session with its colors, or its history (`h`)
+  or messages (`m`). Its title
   shows the window, the [usage limits](Agent-Status-and-Hooks#usage-limits) of the agent's
-  account (orange from 80 %, red from 90 %), and hints for scrolling.
+  account as bars (each block 20 %; orange from 80 %, red from 90 %), and hints for scrolling.
 - **Key line:** the keys that work for the selected session, or a status message.
 
 The overview refreshes every two seconds.
+
+## Colors
+
+A hardcopy of screen holds only text. To show the screen with its colors, switchboard attaches an
+invisible display of exactly the window's size for a moment, records how screen draws the window,
+and detaches again; the agent notices nothing, and the session shows as attached for a fraction
+of a second. Scrolled back, the view shows the plain scrollback. `[overview] colors = false` in
+the [[Configuration]] switches it off.
 
 ## Keys
 

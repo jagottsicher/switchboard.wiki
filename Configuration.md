@@ -29,6 +29,10 @@ command = "my-alert"                  # any command, run with sh -c
 [start]
 command = "claude --resume"           # run through the login shell; defaults to claude
 
+# How the overview shows the selected session. See "Interactive Overview".
+[overview]
+colors = true                         # with its colors; this is the default
+
 # The SSH server for guests. See "Guests".
 [guests]
 listen = ":2222"                      # address and port; this is the default
@@ -61,6 +65,12 @@ listen = ":2222"                      # address and port; this is the default
 | Key | Default | Meaning |
 |---|---|---|
 | `command` | `claude` | command for new agents, run through the login shell of the host |
+
+### `[overview]`
+
+| Key | Default | Meaning |
+|---|---|---|
+| `colors` | `true` | show the screen of the selected session with its colors |
 
 ### `[guests]`
 

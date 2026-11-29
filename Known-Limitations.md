@@ -1,6 +1,7 @@
-- `peek` and the overview rely on `screen -X hardcopy`. screen 4.09 stores only the low byte of
-  each character in a hardcopy, so umlauts and other Latin-1 characters come out right, but
-  box-drawing characters and other symbols outside Latin-1 are garbled.
+- `peek`, the status from the screen and the scrollback of the overview rely on
+  `screen -X hardcopy`. screen 4.09 stores only the low byte of each character in a hardcopy, so
+  box-drawing characters and other symbols outside Latin-1 are garbled there. The live screen in
+  the overview is read with its colors in another way and shows them correctly.
 - `send` escapes the characters screen interprets (`\`, `^`, `$`) and splits long text into
   chunks, because screen silently drops `stuff` arguments longer than about 760 bytes.
 - Usage limits are only available from Claude Code with a subscription account. Other agents do

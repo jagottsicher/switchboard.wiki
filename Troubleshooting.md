@@ -70,6 +70,7 @@ Over ssh, use `ssh -t host switchboard`.
 
 ### Box-drawing characters look garbled
 
+The live screen of the overview shows them correctly; `peek` and the scrollback rely on a hardcopy, and
 screen 4.09 stores only the low byte of each character in a hardcopy. Latin-1 characters come out
 right, other symbols do not. screen 5 does not have this problem.
 
