@@ -16,7 +16,7 @@ switchboard · 8 sessions · 2 waiting (tab) · guests: anna (payment-gateway)  
 ```
 
 - **Title:** number of sessions, how many agents wait (`tab` jumps to them), active filter,
-  hosts that are offline, and the [[Guests]] connected to this machine with the session each one
+  hosts that are offline, "talk paused" while messages between agents are paused, and the [[Guests]] connected to this machine with the session each one
   looks at.
 - **List:** all sessions of this machine and of the [configured hosts](Several-Hosts). Agents
   that wait come first, then working and idle ones, plain screen sessions last. `agents:` in
@@ -43,6 +43,7 @@ The overview refreshes every two seconds.
 | `s` | type a line and send it with Enter; an empty line sends only Enter |
 | `1`–`9` | answer the dialog of a waiting agent, see [[Answering Dialogs]] |
 | `h` | switch the session view between screen and history |
+| `m` | switch the session view to the messages the session sent and received, see [[Agents That Talk]] |
 | `n` | start a new agent on the host of the selected session |
 | `/` | filter by name, status, directory or message; `esc` clears it |
 | `a` | only agents, or all sessions |

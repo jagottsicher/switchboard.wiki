@@ -152,6 +152,35 @@ The guest connected without a terminal (`ssh -T`, or a command). Connect with pl
 - `already runs (PID …)`: one server per user is enough.
 - `must not run as root`: start it as the user whose sessions it shares.
 
+## Agents that talk
+
+### The agent says the switchboard tools are not there
+
+Run `switchboard mcp install` (with `--agent` for Codex or Gemini CLI) and restart the agent; a
+running agent loads new MCP servers only when it starts.
+
+### `switchboard mcp does not know your terminal session`
+
+The agent runs outside screen, or does not pass `$STY` to its MCP servers. Start it inside a
+screen session; for Codex, `mcp install --agent codex` adds `env_vars = ["STY", "WINDOW"]`.
+
+### A message arrives, but the agent is not woken
+
+- `switchboard hooks install` sets up the hook that waits after each turn; restart the agent.
+- The team may have `--no-wake`, or talking may be paused (`switchboard team` says so).
+- An agent is woken at most 20 times an hour, and only for mail it was not woken for yet.
+- Codex and Gemini CLI are not woken while idle; they hear of mail at the end of their next turn.
+
+### The woken agent stops at a permission prompt
+
+Allow the tools of switchboard: `switchboard mcp install` offers it, or answer the prompt from the
+overview.
+
+### `this conversation went back and forth too often`
+
+The limit on answers stopped a conversation, to avoid a loop. The agents can start a new one if it
+really needs to go on.
+
 ## Still stuck?
 
 Open an [issue](https://github.com/jagottsicher/switchboard/issues) with the output of

@@ -33,5 +33,9 @@
   because the hardcopy does not show it as typed; switchboard stops before submitting it.
 - When you rename a session a guest is attached to, the attach goes on until the guest detaches,
   even if the new name is not shared.
+- Agents talk to each other within one machine so far. Only one of the supported agents is woken
+  while idle; Codex and Gemini CLI hear of new mail at the end of their next turn.
+- An agent waits for mail for 23 hours after its last turn; after that, a message waits until the
+  agent's next turn.
 - The integration with Codex, Gemini CLI and aider follows their documentation and has not yet
   been tried with each of them running.

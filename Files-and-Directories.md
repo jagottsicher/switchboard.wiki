@@ -4,6 +4,7 @@
 |---|---|
 | `config.toml` | your settings, see [[Configuration]] |
 | `guests.toml` | guests and shares, maintained by `guests` and `share` (mode 0600) |
+| `teams.toml` | teams of agents that talk, maintained by `team` (mode 0600) |
 | `ssh_host_ed25519_key` | host key of the SSH server for guests, created on first start (mode 0600) |
 
 ## State (`$XDG_STATE_HOME/switchboard`, default `~/.local/state/switchboard`, mode 0700)
@@ -14,6 +15,8 @@
 | `events/` | the hook and `notify` events of each session (JSON lines, rotated at 1 MB), the source of the history |
 | `hook.log` | problems of the hooks and of alerts |
 | `guests.jsonl` | the audit log of the guests (rotated at 4 MB to `guests.jsonl.1`) |
+| `talk/` | one mailbox per session: `new/` and `cur/` messages, `files/` copies of attachments |
+| `talk.jsonl` | the log of messages, refusals, wakes and pauses (rotated at 4 MB) |
 | `guests/` | which guests are connected and whether the server runs; files of a server that died are removed |
 
 Records and event logs of sessions that no longer exist are cleaned up when sessions are listed.

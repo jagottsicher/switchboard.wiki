@@ -89,6 +89,22 @@ allow = "send"             # view, send or attach
 - The file must not be writable by other users (mode 0600 when written by switchboard).
 - The server reads it again whenever it changes.
 
+## teams.toml
+
+Teams of agents that see each other and talk, maintained by `switchboard team`, in
+`~/.config/switchboard/teams.toml`:
+
+```toml
+[[team]]
+name = "shop"
+members = ["api-*", "web-shop"]   # session names or patterns
+allow = "talk"                    # see, or talk
+wake = true                       # wake idle members for messages (default)
+```
+
+Like `guests.toml`, it must belong to you and must not be writable by other users. See
+[[Agents That Talk]].
+
 ## Environment variables
 
 | Variable | Effect |

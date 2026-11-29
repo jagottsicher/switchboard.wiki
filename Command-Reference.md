@@ -17,6 +17,9 @@ switchboard notifications test                  # send a test alert to every cha
 switchboard hooks print|install|uninstall       # manage the agent hooks
 switchboard hosts check                         # check the configured hosts
 switchboard hosts install HOST                  # install switchboard and its hooks on a host
+switchboard team [add|remove|list]              # teams of agents that see each other and talk
+switchboard talk [send|inbox|log|pause|resume]  # messages between agents from a shell
+switchboard mcp [install|uninstall]             # the tools for agents that talk
 switchboard guests [add|remove|list|log]        # guests of the SSH server
 switchboard share SESSION GUEST... [--allow A]  # share sessions: view, send or attach
 switchboard unshare SESSION [GUEST...]          # take shares back
@@ -143,6 +146,46 @@ See [[Several Hosts]].
 ### `serve --stdio`
 
 The remote end that another switchboard starts through ssh. You never run it by hand.
+
+## Agents that talk
+
+See [[Agents That Talk]] for the full picture.
+
+### `team add TEAM SESSION... [--allow see|talk] [--no-wake]`
+
+Creates a team or adds members. Members are session names or patterns. `--allow` defaults to
+`talk`; `--no-wake` keeps messages from waking idle members.
+
+### `team remove TEAM [SESSION...]`, `team list`
+
+Removes members, or the whole team without members; lists the teams.
+
+### `talk send SESSION TEXT... [--file FILE]... [--reply ID]`
+
+Sends a message as the session it runs in, or as a shell outside any session.
+
+### `talk inbox [--all] [--keep]`, `talk log [-n 50] [--session ID]`
+
+The messages of the session it runs in (`--keep` leaves them unread); the log of all messages,
+refusals, wakes and pauses.
+
+### `talk pause`, `talk resume`
+
+Stop all messages and wakes, and allow them again.
+
+### `mcp install [--agent claude|codex|gemini] [--yes] [--no-allow]`, `mcp uninstall`
+
+Registers the MCP server for an agent; for the default agent it also offers an allow rule for its
+tools.
+
+### `mcp`
+
+The MCP server on standard input and output; the agent starts it.
+
+### `hook wake`, `hook remind`
+
+Called by the agents: wait for mail after a turn and wake the agent, or remind it at the end of
+a turn.
 
 ## Guests
 

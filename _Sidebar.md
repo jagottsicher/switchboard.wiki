@@ -20,6 +20,7 @@
 
 **More machines and people**
 - [[Several Hosts]]
+- [[Agents That Talk]]
 - [[Guests]]
 
 **Reference**

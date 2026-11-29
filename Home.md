@@ -37,6 +37,7 @@ switchboard · 8 sessions · 2 waiting (tab) · guests: anna (payment-gateway)
 | use Codex, Gemini CLI, aider or your own scripts | [[Other Agents]] |
 | get a push message when an agent waits | [[Notifications]] |
 | watch the agents of several machines | [[Several Hosts]] |
+| let agents work together and talk to each other | [[Agents That Talk]] |
 | let a colleague see or use some of your sessions | [[Guests]] |
 | change a setting | [[Configuration]] |
 | find a file switchboard writes | [[Files and Directories]] |

@@ -54,6 +54,18 @@ output, which may contain secrets.
 
 Real isolation between people needs separate users or containers. See [[Guests]].
 
+## Agents that talk to each other
+
+- **Teams are guardrails, not walls.** They protect against mistakes, loops and careless
+  instructions, not against an agent that sets `$STY` to pretend to be another session. Put only
+  agents into one team whose work you trust together.
+- **Messages are requests from colleagues**, never words of the user. A message can still
+  contain instructions, so an agent can be misled by it like by any other text it reads.
+- **Allowing the tools** lets woken agents act on their own; what they do after reading a
+  message is subject to their normal permissions.
+- **Limits and a stop:** answers per conversation, messages per sender, wakes per agent, message
+  and file sizes, and `switchboard talk pause`. Everything is logged in `talk.jsonl`.
+
 ## Supply chain
 
 - Release archives come with `checksums.txt`; the apt and rpm repositories are signed with the

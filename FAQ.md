@@ -51,6 +51,16 @@ No. Guests see only shared sessions of the machine whose server they connect to.
 Yes, it is SSH. The server uses an ed25519 host key and the key exchange and ciphers of
 `golang.org/x/crypto/ssh`.
 
+### Can my agents talk to each other?
+
+Yes, within a team, on one machine: they see each other, exchange messages and files, wait for
+each other, and an idle agent is woken for a message. See [[Agents That Talk]].
+
+### Can agents in a team run up costs by talking in circles?
+
+The limits stop that: 20 answers within one conversation, 30 messages per sender in ten minutes
+and 20 wakes per agent in an hour. `switchboard talk pause` stops everything at once.
+
 ### What is `swb`?
 
 The short name of switchboard, the same program. See [Installation](Installation#the-short-name-swb).
