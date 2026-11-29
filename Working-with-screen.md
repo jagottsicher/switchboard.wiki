@@ -37,13 +37,10 @@ talks to screen with the full ID, because screen itself resolves short names loo
 
 ## Why screen and not tmux
 
-- screen is preinstalled or one package away on almost every Unix system, including old and
-  minimal servers.
-- It works with your existing sessions, without plugins or configuration.
-- It can be controlled from outside: `screen -X stuff` types into a session and
-  `screen -X hardcopy` reads its screen. switchboard needs nothing else.
-- `screen -x` shares a session instead of taking it over. switchboard always attaches this way,
-  so a session attached on your laptop stays attached there.
+In short: one process per session, so one crashing session never takes the other agents along;
+nothing shared between sessions by default; available everywhere; and everything switchboard
+needs works without a client or configuration. The full reasoning, including what tmux does
+better, is on [[Why screen and not tmux]].
 
 ## Tips
 

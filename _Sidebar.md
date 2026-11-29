@@ -6,6 +6,7 @@
 - [[Installation]]
 - [[Quick Start]]
 - [[Working with screen]]
+- [[Why screen and not tmux]]
 
 **Using it**
 - [[Interactive Overview]]
