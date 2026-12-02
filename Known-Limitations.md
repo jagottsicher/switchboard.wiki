@@ -4,8 +4,10 @@
   the overview is read with its colors in another way and shows them correctly.
 - `send` escapes the characters screen interprets (`\`, `^`, `$`) and splits long text into
   chunks, because screen silently drops `stuff` arguments longer than about 760 bytes.
-- Usage limits are only available from Claude Code with a subscription account. Other agents do
-  not make theirs available to other programs.
+- Usage limits come from Claude Code with a subscription account, from Codex through its session
+  log, and from any other agent that reports them with `notify --limit`. Gemini CLI and aider do
+  not make theirs available to other programs. The values are as recent as the last request of
+  any session of the account.
 - The status from the screen and answering dialogs only cover Claude Code so far. Codex and Gemini
   CLI report through their hooks, aider through its notification command, and any other agent or
   script through `switchboard notify`.

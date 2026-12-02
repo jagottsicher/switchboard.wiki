@@ -50,10 +50,11 @@ script started that way appears in the agents-only view (`a`) as well.
 
 ## What only works with Claude Code so far
 
-- usage limits,
 - the status from the screen,
 - answering dialogs by label.
 
-For the other agents, attach or use `send`. The integration with Codex, Gemini CLI and aider
+For the other agents, attach or use `send`. Codex reports its usage limits through its session
+log, and any agent can report them with `notify --limit` (see
+[Usage limits](Agent-Status-and-Hooks#usage-limits)). The integration with Codex, Gemini CLI and aider
 follows their documentation and has not yet been tried with each of them running; reports are
 welcome.

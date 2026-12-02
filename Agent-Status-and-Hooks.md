@@ -81,8 +81,17 @@ is left out.
   empty, as the overview shows the limits.
 - The limits come only for subscription accounts, not API keys, and only after the first response
   in a session.
-- They belong to the account, so all its sessions show the same values, updated while an agent is
-  active.
+- They belong to the account, not to the session. switchboard keeps the latest report of each
+  account in `accounts/` in the state directory, and every session of the account shows it, also
+  one that has been idle for hours. The account is the configuration directory on the host:
+  `$CLAUDE_CONFIG_DIR` or `~/.claude`.
+- An agent only learns new values from its own requests; switchboard does not ask for them and
+  uses no tokens. When no session of the account has worked for more than ten minutes, the title
+  says how old the values are, for example `· 2h old`.
+- Codex writes the limits into its session log after every response; its hooks read them from
+  there, for the account `$CODEX_HOME` or `~/.codex`.
+- Any other agent or script reports them with
+  `switchboard notify --account NAME --limit 5h=42 --limit 7d=83`.
 - A `statusLine` in a project's own settings takes precedence over the user settings.
 
 ## notify
@@ -92,6 +101,7 @@ Agents and scripts without hooks report from inside their screen session:
 ```sh
 switchboard notify --status waiting "Need a decision on the schema"
 switchboard notify --status idle "Build finished"
+switchboard notify --account myagent --limit 5h=42 --limit 7d=83@1764500000
 ```
 
 See [[Other Agents]].

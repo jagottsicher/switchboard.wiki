@@ -12,7 +12,7 @@ switchboard answer SESSION [CHOICE] [-t TEXT]   # answer a dialog by the label o
 switchboard attach SESSION                      # screen -x; detach with Ctrl-a d
 switchboard history SESSION [-n 20]             # when the agent worked, waited and was idle
 switchboard new NAME [-C DIR] -- COMMAND...     # start an agent in a new detached session
-switchboard notify [--status S] "text"          # report status and message from a session
+switchboard notify [--status S] [--limit W=P] "text"  # report status, message, usage limits
 switchboard notifications test                  # send a test alert to every channel
 switchboard hooks print|install|uninstall       # manage the agent hooks
 switchboard hosts check                         # check the configured hosts
@@ -92,13 +92,15 @@ switchboard new build -- make watch
 
 ## Status and alerts
 
-### `notify [--status STATUS] [TEXT...]`
+### `notify [--status STATUS] [--limit WINDOW=PERCENT[@RESET]]... [TEXT...]`
 
 Reports the status of the agent in the current screen session, see [[Other Agents]].
 
 | Flag | Meaning |
 |---|---|
 | `--status S` | `working`, `waiting`, `idle`, `exited` or `unknown` |
+| `--limit W=P[@R]` | use of a usage-limit window, e.g. `5h=42` or `7d=83@1764500000` (reset as Unix time or RFC 3339); repeatable |
+| `--account NAME` | account the limits belong to; all sessions of the account show the latest |
 | `--session ID` | screen session (default: `$STY`) |
 | `--window W` | screen window (default: `$WINDOW`) |
 

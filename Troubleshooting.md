@@ -49,7 +49,8 @@ screen.
 
 Only for subscription accounts, only after the first response in a session, and only if the
 agent's status line is switchboard's (`hooks install`). A `statusLine` in a project's own settings
-wins over the user settings.
+wins over the user settings. Values marked `old` are the last ones any session of the account
+received; they are updated with its next request.
 
 ## Overview
 

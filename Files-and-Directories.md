@@ -12,6 +12,7 @@
 | Path | Content |
 |---|---|
 | `sessions/` | one record per screen session: status, message, window, directory, usage limits |
+| `accounts/` | the latest usage limits of each agent account, shared by all its sessions |
 | `events/` | the hook and `notify` events of each session (JSON lines, rotated at 1 MB), the source of the history |
 | `hook.log` | problems of the hooks and of alerts |
 | `guests.jsonl` | the audit log of the guests (rotated at 4 MB to `guests.jsonl.1`) |
