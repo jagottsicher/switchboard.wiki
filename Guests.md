@@ -25,7 +25,7 @@ switchboard · guest anna on build-box · 1 sessions · 1 waiting (tab)
 ── 52310.payments-api · window 0 · h history ───────────────────────────────────────────────────
 ⏺ The refund handler now rejects negative amounts. Running the tests.
  …
-1-3 answer  s send  / filter  a agents  q quit
+── 1-3 answer  s send  / filter  a agents  q quit ──────────────────────────────────────────────
 ```
 
 ## Access levels

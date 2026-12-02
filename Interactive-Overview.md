@@ -12,7 +12,7 @@ switchboard · 8 sessions · 2 waiting (tab) · guests: anna (payment-gateway)  
 ── 41207.billing-api · window 0 · 5h ████▏ 84% · 7d ███   61% · pgup scroll · h history ───  ← session view
 ⏺ Line items are rounded before they are summed now, and the new test passes.
  …
-1-3 answer  enter attach  s send  n new  / filter  a agents  q quit  (back: Ctrl-a d)  ← keys
+── 1-3 answer  enter attach  s send  n new  / filter  a agents  q quit  (back: Ctrl-a d) ───  ← keys
 ```
 
 - **Title:** number of sessions, how many agents wait (`tab` jumps to them), active filter,
@@ -28,7 +28,8 @@ switchboard · 8 sessions · 2 waiting (tab) · guests: anna (payment-gateway)  
   or messages (`m`). Its title
   shows the window, the [usage limits](Agent-Status-and-Hooks#usage-limits) of the agent's
   account as bars (each block 20 %; orange from 80 %, red from 90 %), and hints for scrolling.
-- **Key line:** the keys that work for the selected session, or a status message.
+- **Key line:** the keys that work for the selected session, drawn as a line across the width;
+  a status message, such as `back from 41207.billing-api`, appears at its right end.
 
 The overview refreshes every two seconds.
 
