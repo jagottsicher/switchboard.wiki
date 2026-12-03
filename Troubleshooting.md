@@ -83,6 +83,12 @@ each time you attach, so your terminal reports every mouse movement. Select the 
 overview and press `M`: switchboard switches the tracking off from outside, without typing into
 the program. `M` again switches it back on.
 
+Claude Code is different: it switches mouse tracking on by itself and keeps switching it on while
+it runs, so `M` reports that the program switches it on again. Agents started with `n` or
+`switchboard new` get `CLAUDE_CODE_DISABLE_MOUSE=1` and do not do this. For an agent started
+otherwise, restart it with `CLAUDE_CODE_DISABLE_MOUSE=1 claude --resume`, or add
+`"env": {"CLAUDE_CODE_DISABLE_MOUSE": "1"}` to `~/.claude/settings.json`.
+
 ### `PgUp` shows only a few lines
 
 screen keeps 100 lines of scrollback by default. Put `defscrollback 10000` into `~/.screenrc`; it
