@@ -51,6 +51,7 @@ the [[Configuration]] switches it off.
 | `enter` | attach with `screen -x`; `Ctrl-a d` brings you back |
 | `PgUp`/`PgDn` | scroll the session view into the scrollback and back; `esc` returns to the live screen |
 | `s` | type a line and send it with Enter; an empty line sends only Enter |
+| `M` | switch the mouse tracking of the selected session off, or on again |
 | `1`–`9` | answer the dialog of a waiting agent, see [[Answering Dialogs]] |
 | `h` | switch the session view between screen and history |
 | `m` | switch the session view to the messages the session sent and received, see [[Agents That Talk]] |

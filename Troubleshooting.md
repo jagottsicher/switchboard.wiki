@@ -75,6 +75,14 @@ The live screen of the overview shows them correctly; `peek` and the scrollback 
 screen 4.09 stores only the low byte of each character in a hardcopy. Latin-1 characters come out
 right, other symbols do not. screen 5 does not have this problem.
 
+### Mouse movements show up as `35;28;55M` in a session
+
+A program in that session switched on mouse tracking and did not switch it off, for example
+because it crashed. screen keeps the mode for the session and switches it on in your terminal
+each time you attach, so your terminal reports every mouse movement. Select the session in the
+overview and press `M`: switchboard switches the tracking off from outside, without typing into
+the program. `M` again switches it back on.
+
 ### `PgUp` shows only a few lines
 
 screen keeps 100 lines of scrollback by default. Put `defscrollback 10000` into `~/.screenrc`; it
