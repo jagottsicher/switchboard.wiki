@@ -3,6 +3,13 @@ switchboard works without any configuration. Settings go into
 file is optional; a setting switchboard does not know is an error, so typos do not go unnoticed.
 If the file cannot be read, the overview still starts with this machine only and shows the error.
 
+The overview creates the file and its directory the first time it starts, with every setting
+commented out as an example; remove the `#` in front of what you need. It never changes a file
+that is there. The apt and rpm packages install the same file as
+`/usr/share/doc/switchboard/config.example.toml`, and the release archives contain it as
+`config.example.toml`. A package cannot create the file itself: it is installed for the whole
+machine, not for one user.
+
 ## Full example
 
 ```toml
