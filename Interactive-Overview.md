@@ -94,8 +94,9 @@ the directory on that host like a shell: only directories, hidden ones only when
 with a dot, and a second `tab` lists the matches when there are several. The agent starts on the
 host of the selected session:
 
-- the session is named after the directory (`~/src/billing.api` → `billing-api`, or
-  `billing-api-2` if taken),
+- the session is named after the directory and what runs in it: the program of the command for
+  an agent, `sh` for a shell started with `N` (`~/src/billing.api` → `billing-api-claude` or
+  `billing-api-sh`, then `billing-api-claude-2` and so on if taken),
 - the command runs through the login shell of that host, so the `PATH` is the one of a terminal,
 - `~` is the home directory on that host,
 - the new session is selected as soon as it appears.

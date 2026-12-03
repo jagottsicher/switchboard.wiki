@@ -51,6 +51,9 @@ Then check: `switchboard hosts check`.
 - Address remote sessions as `HOST:SESSION` in `peek`, `send`, `answer`, `attach` and `history`.
 - `n` starts a new agent and `N` a plain shell on the host of the selected session; `tab`
   completes directories on that host.
+- If switchboard runs as another user on a host than on your machine, the overview shows its
+  sessions as `user@host:SESSION`, for example `deploy@ci:4711.api-claude`. That is only how they
+  are shown; address them as `ci:4711.api-claude` as before.
 
 ## How it works
 
