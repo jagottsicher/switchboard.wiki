@@ -19,7 +19,8 @@ Codex and Gemini CLI; aider and any script report in other ways, see [[Other Age
 | send a line of text | `s`, type, `enter` |
 | attach for real work | `enter`; back with `Ctrl-a d` |
 | see what the agent did meanwhile | `h` |
-| start another agent | `n`, type the directory, `enter` |
+| start another agent | `n`, type the directory (`tab` completes), `enter` |
+| open a plain shell in a new screen | `N`, type the directory, `enter` |
 | quit | `q` |
 
 ## Working from your laptop

@@ -12,7 +12,7 @@ switchboard · 8 sessions · 2 waiting (tab) · guests: anna (payment-gateway)  
 ── 41207.billing-api · window 0 · 5h ████▏ 84% · 7d ███   61% · pgup scroll · h history ───  ← session view
 ⏺ Line items are rounded before they are summed now, and the new test passes.
  …
-── 1-3 answer  enter attach  s send  n new  / filter  a agents  q quit  (back: Ctrl-a d) ───  ← keys
+── 1-3 answer  enter attach  s send  n/N new  / filter  a agents  q quit  (back: Ctrl-a d) ─  ← keys
 ```
 
 - **Title:** number of sessions, how many agents wait (`tab` jumps to them), active filter,
@@ -55,6 +55,7 @@ the [[Configuration]] switches it off.
 | `h` | switch the session view between screen and history |
 | `m` | switch the session view to the messages the session sent and received, see [[Agents That Talk]] |
 | `n` | start a new agent on the host of the selected session |
+| `N` | start a new screen session with a login shell and no agent, the same way |
 | `/` | filter by name, status, directory or message; `esc` clears it |
 | `a` | only agents, or all sessions |
 | `r` | refresh now (not shown in the key line) |
@@ -87,8 +88,11 @@ with Esc, are missing. The event log is removed when the session ends.
 
 ## Starting agents
 
-`n` asks for a directory and suggests the parent directory of the selected agent, so you only add
-the repository name. The agent starts on the host of the selected session:
+`n` asks for a directory and suggests the directory the overview was started in; on another
+host, the parent directory of the selected agent there, or the home directory. `tab` completes
+the directory on that host like a shell: only directories, hidden ones only when the name starts
+with a dot, and a second `tab` lists the matches when there are several. The agent starts on the
+host of the selected session:
 
 - the session is named after the directory (`~/src/billing.api` → `billing-api`, or
   `billing-api-2` if taken),
@@ -110,5 +114,5 @@ host starts to wait or finishes its turn. See [[Notifications]].
 
 ## In a guest's overview
 
-Guests see the same overview with fewer keys: only the shared sessions of one machine, no `n`, and
+Guests see the same overview with fewer keys: only the shared sessions of one machine, no `n` or `N`, and
 `s`, `1`–`9` and `enter` only where the share allows them. See [[Guests]].
