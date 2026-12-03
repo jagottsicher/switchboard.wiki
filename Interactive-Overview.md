@@ -120,11 +120,11 @@ command = "claude --resume"
 env = { ANTHROPIC_BASE_URL = "http://127.0.0.1:8787" }
 ```
 
-The proxy profile is only an example: the proxy on the same machine could be a gateway that
-routes the requests to several providers, a proxy that forwards them to DeepSeek or another
-model, or one that trims the context. Any agent and any variable it reads works the same way. The
-variables reach the command through `env`, so they work with every login shell and on remote
-hosts.
+The proxy profile is only an example: the proxy on the same machine could be a gateway such as
+OmniRoute that routes the requests to several providers, a proxy that forwards them to DeepSeek or
+another model, or one that trims the context. Any agent and any variable it reads works the same
+way. The variables reach the command through `env`, so they work with every login shell and on
+remote hosts.
 
 ## Bell
 
