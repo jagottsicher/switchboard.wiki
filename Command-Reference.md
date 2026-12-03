@@ -11,7 +11,7 @@ switchboard send SESSION "text" [--no-enter]    # type text and press Enter; "-"
 switchboard answer SESSION [CHOICE] [-t TEXT]   # answer a dialog by the label of a choice
 switchboard attach SESSION                      # screen -x; detach with Ctrl-a d
 switchboard history SESSION [-n 20]             # when the agent worked, waited and was idle
-switchboard new NAME [-C DIR] -- COMMAND...     # start an agent in a new detached session
+switchboard new NAME [-C DIR] [-e N=V] -- CMD   # start an agent in a new detached session
 switchboard notify [--status S] [--limit W=P] "text"  # report status, message, usage limits
 switchboard notifications test                  # send a test alert to every channel
 switchboard hooks print|install|uninstall       # manage the agent hooks
@@ -81,7 +81,7 @@ Attaches with `screen -x` (or `ssh -t HOST screen -x` for a remote session). `Ct
 |---|---|
 | `-n`, `--lines N` | number of entries; `0` shows all (default 20) |
 
-### `new NAME [-C DIR] -- COMMAND [ARGS...]`
+### `new NAME [-C DIR] [-e NAME=VALUE]... -- COMMAND [ARGS...]`
 
 Starts the command in a new detached screen session named `NAME` and marks it as an agent. Run
 from a terminal, the new window gets the size of that terminal instead of 80×24.
@@ -89,7 +89,10 @@ from a terminal, the new window gets the size of that terminal instead of 80×24
 ```sh
 switchboard new api -C ~/src/api -- your-agent --resume
 switchboard new build -- make watch
+switchboard new api -C ~/src/api -e ANTHROPIC_BASE_URL=http://127.0.0.1:8787 -- claude
 ```
+
+`-e` sets an environment variable for the command and can be repeated.
 
 ## Status and alerts
 

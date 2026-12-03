@@ -29,6 +29,11 @@ command = "my-alert"                  # any command, run with sh -c
 [start]
 command = "claude --resume"           # run through the login shell; defaults to claude
 
+[[start.profile]]                     # commands to choose from after the directory
+name = "resume via proxy"
+command = "claude --resume"
+env = { ANTHROPIC_BASE_URL = "http://127.0.0.1:8787" }
+
 # How the overview shows the selected session. See "Interactive Overview".
 [overview]
 colors = true                         # with its colors; this is the default
@@ -70,6 +75,15 @@ relay = true                          # the overview relays between hosts; this 
 | Key | Default | Meaning |
 |---|---|---|
 | `command` | `claude` | command for new agents, run through the login shell of the host |
+
+Without profiles, `n` offers `command`, and for the default `claude` also `claude --resume`. With
+`[[start.profile]]` entries, it offers those instead, in their order:
+
+| Key | Default | Meaning |
+|---|---|---|
+| `name` | the command | shown in the overview |
+| `command` | required | command with its arguments and flags, run through the login shell |
+| `env` | none | environment variables for the command, such as `ANTHROPIC_BASE_URL` for a proxy |
 
 ### `[overview]`
 

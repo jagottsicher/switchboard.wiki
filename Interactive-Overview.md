@@ -55,7 +55,7 @@ the [[Configuration]] switches it off.
 | `1`–`9` | answer the dialog of a waiting agent, see [[Answering Dialogs]] |
 | `h` | switch the session view between screen and history |
 | `m` | switch the session view to the messages the session sent and received, see [[Agents That Talk]] |
-| `n` | start a new agent on the host of the selected session |
+| `n` | start a new agent on the host of the selected session: directory, then command |
 | `N` | start a new screen session with a login shell and no agent, the same way |
 | `/` | filter by name, status, directory or message; `esc` clears it |
 | `a` | only agents, or all sessions |
@@ -104,12 +104,24 @@ host of the selected session:
   screen session, so its view is not shrunk and attaching needs no redraw,
 - the new session is selected as soon as it appears.
 
-The command is `claude` unless you set another in the [[Configuration]]:
+After the directory, `n` asks for the command. It offers `claude` and `claude --resume`; `up` and
+`down` switch between them, and the line can be edited before `enter`: add flags, or put
+environment variables in front, as in `ANTHROPIC_BASE_URL=http://127.0.0.1:8787 claude`. `esc`
+goes back to the directory, and the next agent starts with the last choice. Other commands, and
+profiles with environment variables of their own, are set in the [[Configuration]]:
 
 ```toml
 [start]
 command = "claude --resume"
+
+[[start.profile]]
+name = "resume via proxy"
+command = "claude --resume"
+env = { ANTHROPIC_BASE_URL = "http://127.0.0.1:8787" }
 ```
+
+The variables reach the command through `env`, so they work with every login shell and on
+remote hosts.
 
 ## Bell
 
