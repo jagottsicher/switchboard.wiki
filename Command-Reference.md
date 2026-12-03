@@ -92,7 +92,8 @@ switchboard new build -- make watch
 switchboard new api -C ~/src/api -e ANTHROPIC_BASE_URL=http://127.0.0.1:8787 -- claude
 ```
 
-`-e` sets an environment variable for the command and can be repeated.
+`-e` sets an environment variable for the command and can be repeated. The last example sends
+the agent's requests through a proxy on the same machine; any variable works the same way.
 
 ## Status and alerts
 

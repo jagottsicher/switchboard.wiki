@@ -83,7 +83,7 @@ Without profiles, `n` offers `command`, and for the default `claude` also `claud
 |---|---|---|
 | `name` | the command | shown in the overview |
 | `command` | required | command with its arguments and flags, run through the login shell |
-| `env` | none | environment variables for the command, such as `ANTHROPIC_BASE_URL` for a proxy |
+| `env` | none | environment variables for the command, for example `ANTHROPIC_BASE_URL` to send the requests through a proxy |
 
 ### `[overview]`
 

@@ -106,9 +106,9 @@ host of the selected session:
 
 After the directory, `n` asks for the command. It offers `claude` and `claude --resume`; `up` and
 `down` switch between them, and the line can be edited before `enter`: add flags, or put
-environment variables in front, as in `ANTHROPIC_BASE_URL=http://127.0.0.1:8787 claude`. `esc`
-goes back to the directory, and the next agent starts with the last choice. Other commands, and
-profiles with environment variables of their own, are set in the [[Configuration]]:
+environment variables in front. `esc` goes back to the directory, and the next agent starts with
+the last choice. Other commands, and profiles with flags and environment variables of their own,
+are set in the [[Configuration]]:
 
 ```toml
 [start]
@@ -120,8 +120,11 @@ command = "claude --resume"
 env = { ANTHROPIC_BASE_URL = "http://127.0.0.1:8787" }
 ```
 
-The variables reach the command through `env`, so they work with every login shell and on
-remote hosts.
+The proxy profile is only an example: the proxy on the same machine could be a gateway that
+routes the requests to several providers, a proxy that forwards them to DeepSeek or another
+model, or one that trims the context. Any agent and any variable it reads works the same way. The
+variables reach the command through `env`, so they work with every login shell and on remote
+hosts.
 
 ## Bell
 
