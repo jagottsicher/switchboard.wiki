@@ -99,6 +99,8 @@ host of the selected session:
   `billing-api-sh`, then `billing-api-claude-2` and so on if taken),
 - the command runs through the login shell of that host, so the `PATH` is the one of a terminal,
 - `~` is the home directory on that host,
+- the new window gets the size of the terminal the overview runs in, not the 80×24 of a detached
+  screen session, so its view is not shrunk and attaching needs no redraw,
 - the new session is selected as soon as it appears.
 
 The command is `claude` unless you set another in the [[Configuration]]:

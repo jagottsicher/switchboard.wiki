@@ -83,7 +83,8 @@ Attaches with `screen -x` (or `ssh -t HOST screen -x` for a remote session). `Ct
 
 ### `new NAME [-C DIR] -- COMMAND [ARGS...]`
 
-Starts the command in a new detached screen session named `NAME` and marks it as an agent.
+Starts the command in a new detached screen session named `NAME` and marks it as an agent. Run
+from a terminal, the new window gets the size of that terminal instead of 80×24.
 
 ```sh
 switchboard new api -C ~/src/api -- your-agent --resume
