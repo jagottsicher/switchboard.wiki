@@ -7,7 +7,7 @@ switchboard                                              # open the overview
 ```
 
 `hooks install` shows what it is going to change and asks first. Hooks exist for Claude Code,
-Codex and Gemini CLI; aider and any script report in other ways, see [[Other Agents]].
+Codex, Gemini CLI, Qwen Code and GitHub Copilot CLI; aider and any script report in other ways, see [[Other Agents]].
 
 ## Your first minutes in the overview
 

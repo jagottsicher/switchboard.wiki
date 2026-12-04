@@ -34,7 +34,7 @@ switchboard · 8 sessions · 2 waiting (tab) · guests: anna (payment-gateway)
 | answer an agent's question without attaching | [[Answering Dialogs]] |
 | look up a command or flag | [[Command Reference]] |
 | see why an agent shows `waiting`, `working` or `idle` | [[Agent Status and Hooks]] |
-| use Codex, Gemini CLI, aider or your own scripts | [[Other Agents]] |
+| use Codex, Gemini CLI, Qwen Code, GitHub Copilot CLI, aider, DeepSeek or your own scripts | [[Other Agents]] |
 | get a push message when an agent waits | [[Notifications]] |
 | start your sessions again after a restart | [[Restoring After a Restart]] |
 | watch the agents of several machines | [[Several Hosts]] |

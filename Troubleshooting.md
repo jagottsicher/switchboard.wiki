@@ -32,7 +32,8 @@ Archives and `go install` do not create the short name; see
   `hooks install` again; otherwise every hook call fails.
 - Look into `hook.log` in the state directory (`~/.local/state/switchboard/hook.log`).
 - `unknown` while one of the agent's menus (`/config`, `/model`) is open is expected.
-- Codex runs new hooks only after you trusted them under `/hooks`.
+- Codex runs new or changed hooks only after you trusted them under `/hooks`, also after an
+  update of switchboard changed them.
 - `hooks install` says the settings `changed in the meantime`: the agent wrote them while the
   question was open. Run it again.
 - `--command … must run switchboard or swb with the argument hook`: give the path of the binary
@@ -175,7 +176,7 @@ The guest connected without a terminal (`ssh -T`, or a command). Connect with pl
 
 ### The agent says the switchboard tools are not there
 
-Run `switchboard mcp install` (with `--agent` for Codex or Gemini CLI) and restart the agent; a
+Run `switchboard mcp install` (with `--agent` for Codex, Gemini CLI, Qwen Code or GitHub Copilot CLI) and restart the agent; a
 running agent loads new MCP servers only when it starts.
 
 ### `switchboard mcp does not know your terminal session`
@@ -188,7 +189,7 @@ screen session; for Codex, `mcp install --agent codex` adds `env_vars = ["STY", 
 - `switchboard hooks install` sets up the hook that waits after each turn; restart the agent.
 - The team may have `--no-wake`, or talking may be paused (`switchboard team` says so).
 - An agent is woken at most 20 times an hour, and only for mail it was not woken for yet.
-- Codex and Gemini CLI are not woken while idle; they hear of mail at the end of their next turn.
+- Codex, Gemini CLI, Qwen Code and GitHub Copilot CLI are not woken while idle; they hear of mail at the end of their next turn.
 
 ### The woken agent stops at a permission prompt
 

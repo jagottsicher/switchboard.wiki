@@ -52,7 +52,7 @@ settings stay; running it again replaces older switchboard entries instead of ad
 - The hooks contain the **absolute path** of the switchboard binary. If you move or replace the
   binary (for example when switching to a package), run `hooks install` again.
 
-For Codex, Gemini CLI and aider see [[Other Agents]].
+For Codex, Gemini CLI, Qwen Code, GitHub Copilot CLI and aider see [[Other Agents]].
 
 ### Which event means what
 

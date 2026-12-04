@@ -60,7 +60,9 @@ Then:
 | What ran | How it starts again |
 |---|---|
 | Claude Code | its command with `--resume` and the session ID from its hooks, or `--continue` without one; options that chose a conversation before are replaced, and a prompt it was started with is left out |
-| Codex | `codex resume` with its session ID, or `codex resume --last`, without the prompt it was started with |
+| Codex | `codex resume` with its session ID, or `codex resume --last`, with `-C .` so that it does not ask about the directory, and without the prompt it was started with |
+| Qwen Code | like Claude Code |
+| GitHub Copilot CLI | `--resume=` with its session ID, or `--continue` |
 | another agent | its command as it was |
 | a command in a shell, such as `npm run dev` | a login shell in the old directory, into which the command is typed with Enter; the shell stays when it ends |
 | a shell alone | a login shell in the old directory |

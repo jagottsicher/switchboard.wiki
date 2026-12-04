@@ -22,8 +22,7 @@ could by hand. It never quits a session.
 
 ### Which agents does it support?
 
-Claude Code fully (hooks, screen recognition, answering dialogs, usage limits). Codex and Gemini
-CLI through their hooks, aider through its notification command, and anything else through
+Claude Code fully (hooks, screen recognition, answering dialogs, usage limits). Codex, Gemini CLI, Qwen Code and GitHub Copilot CLI through their hooks, aider through its notification command, and anything else through
 `switchboard notify`. See [[Other Agents]].
 
 ### Does it work on macOS, the BSDs, Windows?

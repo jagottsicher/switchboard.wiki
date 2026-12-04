@@ -59,7 +59,7 @@ marks an agent as blocked only when the bottom of the screen matches a known app
 permission prompt.
 
 switchboard takes the status primarily from the agents themselves: the hooks of Claude Code,
-Codex and Gemini CLI report when the agent works, asks and is done, and aider reports through its
+Codex, Gemini CLI, Qwen Code and GitHub Copilot CLI report when the agent works, asks and is done, and aider reports through its
 notification command. Any other agent or script can report with `switchboard notify`. Reading
 the screen is the fallback, for Claude Code, for example when a turn was cancelled with Esc and no
 hook fired. herdr recognises more agents out of the box; switchboard knows fewer agents, but those

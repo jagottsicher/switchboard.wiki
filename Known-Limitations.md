@@ -5,11 +5,11 @@
 - `send` escapes the characters screen interprets (`\`, `^`, `$`) and splits long text into
   chunks, because screen silently drops `stuff` arguments longer than about 760 bytes.
 - Usage limits come from Claude Code with a subscription account, from Codex through its session
-  log, and from any other agent that reports them with `notify --limit`. Gemini CLI and aider do
+  log, and from any other agent that reports them with `notify --limit`. Gemini CLI, Qwen Code, GitHub Copilot CLI and aider do
   not make theirs available to other programs. The values are as recent as the last request of
   any session of the account.
-- The status from the screen and answering dialogs only cover Claude Code so far. Codex and Gemini
-  CLI report through their hooks, aider through its notification command, and any other agent or
+- The status from the screen and answering dialogs only cover Claude Code so far. Codex, Gemini
+  CLI, Qwen Code and GitHub Copilot CLI report through their hooks, aider through its notification command, and any other agent or
   script through `switchboard notify`.
 - Without hooks, switchboard does not know which window of a session runs the agent and reads
   window 0.
@@ -37,10 +37,11 @@
 - When you rename a session a guest is attached to, the attach goes on until the guest detaches,
   even if the new name is not shared.
 - Agents talk to each other within one machine so far. Only one of the supported agents is woken
-  while idle; Codex and Gemini CLI hear of new mail at the end of their next turn.
+  while idle; Codex, Gemini CLI, Qwen Code and GitHub Copilot CLI hear of new mail at the end of their next turn.
 - An agent waits for mail for 23 hours after its last turn; after that, a message waits until the
   agent's next turn.
-- The integration with Codex, Gemini CLI and aider follows their documentation and has not yet
+- The integration with Codex, Gemini CLI, Qwen Code, GitHub Copilot CLI and aider
+  follows their documentation and has not yet
   been tried with each of them running.
 - Restoring after a restart starts only the main window of a session again. A session is only
   known once switchboard has listed its host after the session started, and environment variables

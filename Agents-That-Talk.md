@@ -70,7 +70,7 @@ receiver's mailbox, so the receiver gets them even if the sender changes them la
 When a message arrives for an idle agent, switchboard wakes it with a short note naming the
 sender; the agent then reads the message with its tools. With Claude Code this works while the
 agent waits at its prompt, through a hook that `hooks install` sets up and that waits in the
-background after each turn. Codex and Gemini CLI cannot be woken that way; they are told about new
+background after each turn. Codex, Gemini CLI, Qwen Code and GitHub Copilot CLI cannot be woken that way; they are told about new
 mail at the end of their next turn. Waking never types into the session, so it cannot answer a
 dialog by accident.
 
@@ -97,6 +97,8 @@ prompt, which you can answer from the overview as any other dialog.
 | Claude Code | `claude` (default): `claude mcp add --scope user`, and on request an allow rule | while idle |
 | Codex | `codex`: a `[mcp_servers.switchboard]` section in `~/.codex/config.toml` that passes `STY` and `WINDOW` | at the end of a turn |
 | Gemini CLI | `gemini`: an entry in `mcpServers` of `~/.gemini/settings.json` | at the end of a turn |
+| Qwen Code | `qwen`: an entry in `mcpServers` of `~/.qwen/settings.json` | at the end of a turn |
+| GitHub Copilot CLI | `copilot`: an entry in `mcpServers` of `~/.copilot/mcp-config.json` that passes `STY` and `WINDOW` | at the end of a turn |
 
 `switchboard mcp uninstall` removes it again. The agent must run inside a screen session, and a
 running agent picks up a new MCP server only after a restart.
