@@ -47,7 +47,8 @@ Then check: `switchboard hosts check`.
 ## Using several hosts
 
 - The overview shows all hosts together; `tab` jumps to waiting agents on any of them.
-- `list --all` shows all hosts on the command line, `list --host NAME` one host.
+- `list --all` shows all hosts on the command line, `list --host NAME` one host. Hosts that
+  cannot be reached are named in warnings; when none of the hosts can be listed, `list` fails.
 - Address remote sessions as `HOST:SESSION` in `peek`, `send`, `answer`, `attach` and `history`.
 - `n` starts a new agent and `N` a plain shell on the host of the selected session; `tab`
   completes directories on that host.
