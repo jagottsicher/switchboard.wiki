@@ -59,7 +59,8 @@ reads standard input. Without text, only Enter is sent. Characters screen interp
 types its text and its Enter before the next one starts.
 
 Text with Enter is refused while the agent shows a dialog, because Enter or a digit would pick one
-of its choices. Answer the dialog with `answer` first, or send anyway with `--force`. Only Enter,
+of its choices. This works for the dialogs switchboard can read from the screen, which are those
+of Claude Code; for other agents, text is sent as before. Answer the dialog with `answer` first, or send anyway with `--force`. Only Enter,
 and text with `--no-enter`, are sent as before.
 
 | Flag | Meaning |
