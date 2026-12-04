@@ -10,6 +10,7 @@ switchboard peek SESSION [-n 40] [-w WINDOW]    # last lines of a screen, withou
 switchboard send SESSION "text" [--no-enter]    # type text and press Enter; "-" reads stdin
 switchboard answer SESSION [CHOICE] [-t TEXT]   # answer a dialog by the label of a choice
 switchboard attach SESSION                      # screen -x; detach with Ctrl-a d
+switchboard restore [NAME...] [-n] [--forget]   # start the sessions again that ran before a restart
 switchboard history SESSION [-n 20]             # when the agent worked, waited and was idle
 switchboard new NAME [-C DIR] [-e N=V] -- CMD   # start an agent in a new detached session
 switchboard notify [--status S] [--limit W=P] "text"  # report status, message, usage limits
@@ -94,6 +95,14 @@ switchboard new api -C ~/src/api -e ANTHROPIC_BASE_URL=http://127.0.0.1:8787 -- 
 
 `-e` sets an environment variable for the command and can be repeated. The last example sends
 the agent's requests through a proxy on the same machine; any variable works the same way.
+
+### `restore [NAME...] [-n] [--forget] [--all|--host H]`
+
+Starts the sessions again that ran before the machine restarted, or only those named: each in its
+old directory and under its old name. An agent resumes its conversation, any other session gets a
+login shell with its command typed in again. Sessions without an agent come first. `-n` shows what
+would be started, `--forget` forgets the sessions instead. `--host` and `--all` work as with
+`list`. See [[Restoring After a Restart]].
 
 ## Status and alerts
 

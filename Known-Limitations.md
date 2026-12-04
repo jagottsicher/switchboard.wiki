@@ -42,3 +42,6 @@
   agent's next turn.
 - The integration with Codex, Gemini CLI and aider follows their documentation and has not yet
   been tried with each of them running.
+- Restoring after a restart starts only the main window of a session again. A session is only
+  known once switchboard has listed its host after the session started, and environment variables
+  in front of a command that switchboard did not start are lost. See [[Restoring After a Restart]].

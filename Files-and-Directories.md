@@ -15,6 +15,7 @@
 | `accounts/` | the latest usage limits of each agent account, shared by all its sessions |
 | `events/` | the hook and `notify` events of each session (JSON lines, rotated at 1 MB), the source of the history |
 | `hook.log` | problems of the hooks and of alerts |
+| `restore-HOSTNAME.json` | the sessions that run now and those that ran before the last restart, for [[Restoring After a Restart]]; the `.lock` and `.run.lock` files next to it guard it and a running restore |
 | `guests.jsonl` | the audit log of the guests (rotated at 4 MB to `guests.jsonl.1`) |
 | `talk/` | one mailbox per session: `new/` and `cur/` messages, `files/` copies of attachments |
 | `talk/outbox/` | messages to agents of other hosts, until the relay has delivered them |

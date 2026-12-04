@@ -14,6 +14,7 @@
 - [[Answering Dialogs]]
 - [[Command Reference]]
 - [[Notifications]]
+- [[Restoring After a Restart]]
 
 **Agents**
 - [[Agent Status and Hooks]]

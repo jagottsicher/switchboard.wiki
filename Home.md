@@ -36,6 +36,7 @@ switchboard · 8 sessions · 2 waiting (tab) · guests: anna (payment-gateway)
 | see why an agent shows `waiting`, `working` or `idle` | [[Agent Status and Hooks]] |
 | use Codex, Gemini CLI, aider or your own scripts | [[Other Agents]] |
 | get a push message when an agent waits | [[Notifications]] |
+| start your sessions again after a restart | [[Restoring After a Restart]] |
 | watch the agents of several machines | [[Several Hosts]] |
 | let agents work together and talk to each other | [[Agents That Talk]] |
 | let a colleague see or use some of your sessions | [[Guests]] |

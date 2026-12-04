@@ -57,6 +57,7 @@ the [[Configuration]] switches it off.
 | `m` | switch the session view to the messages the session sent and received, see [[Agents That Talk]] |
 | `n` | start a new agent on the host of the selected session: directory, then command |
 | `N` | start a new screen session with a login shell and no agent, the same way |
+| `R` | start the sessions again that ran before a host restarted, after `y`; `f` forgets them, see [[Restoring After a Restart]] |
 | `/` | filter by name, status, directory or message; `esc` clears it |
 | `a` | only agents, or all sessions |
 | `r` | refresh now (not shown in the key line) |
