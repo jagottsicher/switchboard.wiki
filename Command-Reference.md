@@ -96,6 +96,9 @@ switchboard new api -C ~/src/api -e ANTHROPIC_BASE_URL=http://127.0.0.1:8787 -- 
 `-e` sets an environment variable for the command and can be repeated. The last example sends
 the agent's requests through a proxy on the same machine; any variable works the same way.
 
+When the command ends, the session asks `Close this screen session? [y/N]`. `y` closes it;
+anything else keeps it open with a login shell, so quitting an agent does not lose the terminal.
+
 ### `restore [NAME...] [-n] [--forget] [--all|--host H]`
 
 Starts the sessions again that ran before the machine restarted, or only those named: each in its

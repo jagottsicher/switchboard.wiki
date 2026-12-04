@@ -64,6 +64,9 @@ Then:
 | another agent | its command as it was |
 | a command in a shell, such as `npm run dev` | a login shell in the old directory, into which the command is typed with Enter; the shell stays when it ends |
 | a shell alone | a login shell in the old directory |
+| an agent that had ended, with the session kept as a shell | a login shell in the old directory |
+
+A restored agent asks, like a new one, whether to close its session when it ends.
 
 Each session keeps its name. A name that screen does not take for a new session, such as
 `pts-0.host`, has its dots replaced (`pts-0-host`); if the name is taken, a number is added. A
