@@ -53,6 +53,10 @@ listen = ":2222"                      # address and port; this is the default
 [talk]
 name = "laptop"                       # this machine in teams, as laptop:SESSION; defaults to the host name
 relay = true                          # the overview relays between hosts; this is the default
+
+# The chat between you and your guests. See "Chat".
+[chat]
+name = "dev"                          # your name in the chat; defaults to your login name
 ```
 
 ## Reference
@@ -131,6 +135,12 @@ allow = "send"             # view, send or attach
 |---|---|---|
 | `name` | short host name | name of this machine among the hosts of the relay; no colons or spaces |
 | `relay` | `true` | the overview relays messages between hosts while it runs; `false` leaves it to `switchboard talk relay` |
+
+### `[chat]`
+
+| Key | Default | Meaning |
+|---|---|---|
+| `name` | login name | your name in the [[Chat]]; no guest can be given the same name |
 
 ## teams.toml
 

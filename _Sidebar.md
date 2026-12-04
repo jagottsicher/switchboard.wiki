@@ -24,6 +24,7 @@
 - [[Several Hosts]]
 - [[Agents That Talk]]
 - [[Guests]]
+- [[Chat]]
 
 **Reference**
 - [[Configuration]]

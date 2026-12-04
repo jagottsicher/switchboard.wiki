@@ -55,6 +55,8 @@ the [[Configuration]] switches it off.
 | `1`–`9` | answer the dialog of a waiting agent, see [[Answering Dialogs]] |
 | `h` | switch the session view between screen and history |
 | `m` | switch the session view to the messages the session sent and received, see [[Agents That Talk]] |
+| `c` | open the chat of the selected session, beside its screen or in its place, see [[Chat]] |
+| `C` | open the chat with one person directly; `tab` picks the person |
 | `n` | start a new agent on the host of the selected session: directory, then command |
 | `N` | start a new screen session with a login shell and no agent, the same way |
 | `R` | start the sessions again that ran before a host restarted, after `y`; `f` forgets them, see [[Restoring After a Restart]] |

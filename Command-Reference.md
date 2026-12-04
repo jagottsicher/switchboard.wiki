@@ -26,6 +26,10 @@ switchboard guests [add|remove|list|log]        # guests of the SSH server
 switchboard share SESSION GUEST... [--allow A]  # share sessions: view, send or attach
 switchboard unshare SESSION [GUEST...]          # take shares back
 switchboard serve --ssh [--listen ADDR]         # the SSH server for guests
+switchboard chat [ROOM] [-n 50]                 # chat rooms with unread counts, or one room
+switchboard chat post ROOM "text"               # write in a chat room; "-" reads stdin
+switchboard chat send-file ROOM PATH            # share a file of up to 25 MB in a chat room
+switchboard chat save ID [DEST]                 # save a file shared in the chat
 switchboard --version
 ```
 
@@ -276,3 +280,31 @@ switchboard share 'api-*' anna tom
 ### `unshare SESSION [GUEST...]`
 
 Removes the shares of `SESSION`, written exactly as shared, for the given guests or for everyone.
+
+## Chat
+
+See [[Chat]] for the full picture.
+
+### `chat [ROOM]`
+
+Without `ROOM`, lists the chat rooms with the number of messages you have not read. With `ROOM`,
+prints its latest messages and marks them read. `ROOM` is a session of this machine, `@NAME` for the direct room
+with the guest `NAME`, or the name of a room as `chat` lists it.
+
+| Flag | Meaning |
+|---|---|
+| `-n`, `--lines N` | number of messages to print, 0 for all (default 50) |
+
+### `chat post ROOM TEXT...`
+
+Writes a message; `-` as the text reads it from standard input. At most 4 KB.
+
+### `chat send-file ROOM PATH`
+
+Shares a regular file of up to 25 MB; links are not followed. Prints the ID of the message.
+
+### `chat save ID [DEST]`
+
+Copies the file shared with the message `ID` to `DEST`, or into the current directory. An
+existing file is never overwritten.
+
