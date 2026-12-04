@@ -48,7 +48,10 @@ screen.
 ### No usage limits in the session view
 
 Only for subscription accounts, only after the first response in a session, and only if the
-agent's status line is switchboard's (`hooks install`). A `statusLine` in a project's own settings
+agent's status line is switchboard's (`hooks install`). Check that the user settings
+(`~/.claude/settings.json`) still contain `statusLine` with `switchboard statusline` and the
+switchboard hooks; a tool that rewrites the file may drop them. If not, run `switchboard hooks
+install` again. A `statusLine` in a project's own settings
 wins over the user settings. Values marked `old` are the last ones any session of the account
 received; they are updated with its next request.
 
