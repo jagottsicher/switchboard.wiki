@@ -55,11 +55,17 @@ Sessions that need attention come first. Status values are explained in
 Types the text and presses Enter; several words are joined with spaces. A window that does not
 exist is refused, instead of letting screen drop the text. With `-` as the text, it
 reads standard input. Without text, only Enter is sent. Characters screen interprets (`\`, `^`,
-`$`) are escaped and long text is sent in chunks.
+`$`) are escaped and long text is sent in chunks. Two senders never mix their text: each one
+types its text and its Enter before the next one starts.
+
+Text with Enter is refused while the agent shows a dialog, because Enter or a digit would pick one
+of its choices. Answer the dialog with `answer` first, or send anyway with `--force`. Only Enter,
+and text with `--no-enter`, are sent as before.
 
 | Flag | Meaning |
 |---|---|
 | `--no-enter` | do not press Enter |
+| `--force` | send even while the agent shows a dialog |
 | `-w`, `--window N` | screen window |
 
 ### `answer SESSION [CHOICE...]`
