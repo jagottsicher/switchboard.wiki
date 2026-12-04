@@ -132,6 +132,7 @@ answer with `reply_to` finds the way back on its own.
 | Who decides | the teams of the relay's machine, for talking and for waking; teams on the hosts only decide between their own sessions |
 | Name of the relay's machine | `[talk] name` in its configuration, or its host name; see [[Configuration]] |
 | Sender's host | stamped by the relay from the host it fetched the message from; an agent cannot claim another host |
+| Shell on another host | a message from a shell outside any session reaches only the sessions that one of its host's sessions may talk to, and wakes only where one of them would; a shell on the relay's machine may write to any session |
 | Host offline | messages wait and are tried again; after 24 hours they come back to the sender with a note |
 | Session ended, or no team allows it | the message comes back to the sender at once, with the reason |
 | Host with an older switchboard | messages come back with a note; the relay says once that the host needs an update |

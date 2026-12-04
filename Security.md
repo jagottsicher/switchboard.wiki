@@ -68,7 +68,9 @@ Real isolation between people needs separate users or containers. See [[Guests]]
 - **Across hosts**, the relay decides with the teams of its own machine and stamps the host of
   each sender itself, so an agent cannot claim another host. Anything running as the user on a
   host can still queue messages in the name of that host's sessions, so a compromised host can
-  reach every agent its sessions may talk to.
+  reach every agent its sessions may talk to, and no other: a message from a shell outside any
+  session on another host is held to the same rule. Only a shell on the relay's own machine may
+  write to any session.
 
 ## Supply chain
 
