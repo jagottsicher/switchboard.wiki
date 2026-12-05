@@ -54,6 +54,7 @@ unknown command is never sent; the input keeps it, so that a typo can be fixed.
 |---|---|---|
 | `/help` | everyone | lists the commands you can use |
 | `/clear` | everyone | hides the messages the room holds now from you; the others still see them |
+| `/exit` | everyone | closes the chat, as `esc` does |
 | `/who` | everyone | lists who may read the room: the owner, the guests it is shared with, who of them is online |
 | `/reset` | owner | clears the room and the files shared in it for everyone; asks first, a second `/reset` does it, anything else keeps the room. A note "jens cleared the chat" is left, and the guest log records it |
 | `/file PATH` | owner | shares a file; `~` is your home directory, a relative path is taken from the directory of the overview |
