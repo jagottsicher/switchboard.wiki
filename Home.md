@@ -4,7 +4,7 @@
 sessions with the status of their agents, shows their screens without attaching, types input into
 them, answers their dialogs, alerts you when an agent needs you, and attaches with `screen -x`
 when you need full interaction. Sessions on other machines show up in the same overview, and
-guests can reach the sessions you share with them.
+guests can reach the sessions you share with them and chat with you right beside a session.
 
 This wiki is the quick reference. The [README](https://github.com/jagottsicher/switchboard#readme)
 has the same facts in one long page.
@@ -40,6 +40,7 @@ switchboard · 8 sessions · 2 waiting (tab) · guests: anna (payment-gateway)
 | watch the agents of several machines | [[Several Hosts]] |
 | let agents work together and talk to each other | [[Agents That Talk]] |
 | let a colleague see or use some of your sessions | [[Guests]] |
+| chat with your guests beside the screen of a session | [[Chat]] |
 | change a setting | [[Configuration]] |
 | find a file switchboard writes | [[Files and Directories]] |
 | understand what access to a session means | [[Security]] |

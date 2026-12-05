@@ -8,9 +8,7 @@ and agents do not read it.
 
 The same animation is also available as a GIF,
 [`docs/images/chat-demo.gif`](https://raw.githubusercontent.com/jagottsicher/switchboard/develop/docs/images/chat-demo.gif),
-for places that change SVG files on upload. A still picture:
-
-![The chat of billing-api beside the screen of the session](https://raw.githubusercontent.com/jagottsicher/switchboard/develop/docs/images/chat.svg)
+for places that change SVG files on upload.
 
 ## Rooms
 
