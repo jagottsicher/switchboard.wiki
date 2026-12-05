@@ -36,8 +36,11 @@ connected: every read and every message checks the shares again.
   on a narrower one, in its place.
 - While the chat is open, every key types, also `1`–`9`, `y` and `q`: typing never answers a
   dialog, attaches or quits.
-- Names have colors that no status uses, given in the order people first wrote in a room. Your
-  own name is bold. Guests see the owner marked as `(owner)`.
+- Names are bold and have colors that no status uses, given in the order people first wrote in a
+  room, so that the people of a room get different colors as far as there are colors. Terminals
+  with true color get muted, light colors (the set breakthrough gives the authors of commits),
+  terminals with 256 colors the nearest of those and terminals with 16 the light basic colors.
+  With `NO_COLOR` set, the overview has no colors or bold text at all. Guests see the owner marked as `(owner)`.
 - Messages are cleaned of control characters and of characters that change the direction of
   text, so that nobody can move the cursor or make one name look like another.
 
