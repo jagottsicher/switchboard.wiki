@@ -20,6 +20,13 @@ you start it.
 No. It reads screens with `hardcopy`, types with `stuff` and attaches with `screen -x`, as you
 could by hand. It never quits a session.
 
+### Why does the mouse of Claude Code keep coming back as text like `35;28;55M`?
+
+Claude Code switches on mouse tracking and keeps switching it on, and screen 4 hands the mouse
+reports on as text. `M` switches it off only for a moment. Agents that switchboard starts get
+`CLAUDE_CODE_DISABLE_MOUSE=1`; for those you start yourself, `switchboard hooks install` sets it in
+`~/.claude/settings.json`. Restart running agents. See [[Troubleshooting]].
+
 ### Which agents does it support?
 
 Claude Code fully (hooks, screen recognition, answering dialogs, usage limits). Codex, Gemini CLI, Qwen Code and GitHub Copilot CLI through their hooks, aider through its notification command, and anything else through

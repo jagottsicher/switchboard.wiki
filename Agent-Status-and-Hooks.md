@@ -46,6 +46,11 @@ settings stay; running it again replaces older switchboard entries instead of ad
   it, nothing is written; run the command again.
 - `--command` sets another hook command. It must run `switchboard` or `swb` with the argument
   `hook` (any path, quoted if needed), so that later runs recognize the entries.
+- For Claude Code it also sets `CLAUDE_CODE_DISABLE_MOUSE=1` in the `env` section, unless that
+  section names the variable already. Claude Code otherwise keeps switching on mouse tracking,
+  and inside screen every mouse movement reaches it as text such as `35;28;55M`. Agents that
+  switchboard starts get the variable anyway; this covers those you start yourself, after a
+  restart. `hooks uninstall` leaves it in place.
 - `switchboard hooks print` shows the settings without changing anything.
 - `switchboard hooks uninstall` removes them again.
 - Running agents usually pick up the change on their own; otherwise restart them.

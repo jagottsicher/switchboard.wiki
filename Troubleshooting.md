@@ -88,10 +88,12 @@ overview and press `M`: switchboard switches the tracking off from outside, with
 the program. `M` again switches it back on.
 
 Claude Code is different: it switches mouse tracking on by itself and keeps switching it on while
-it runs, so `M` reports that the program switches it on again. Agents started with `n` or
-`switchboard new` get `CLAUDE_CODE_DISABLE_MOUSE=1` and do not do this. For an agent started
-otherwise, restart it with `CLAUDE_CODE_DISABLE_MOUSE=1 claude --resume`, or add
-`"env": {"CLAUDE_CODE_DISABLE_MOUSE": "1"}` to `~/.claude/settings.json`.
+it runs, so the mouse comes back soon after `M`, and the status line says so. Agents started with
+`n` or `switchboard new` get `CLAUDE_CODE_DISABLE_MOUSE=1` and do not do this. For agents you
+start yourself, run `switchboard hooks install` on that machine: it adds
+`"env": {"CLAUDE_CODE_DISABLE_MOUSE": "1"}` to `~/.claude/settings.json`. Then restart the agent,
+for example with `claude --resume`. For a single run, `CLAUDE_CODE_DISABLE_MOUSE=1 claude --resume`
+does the same.
 
 ### `PgUp` shows only a few lines
 

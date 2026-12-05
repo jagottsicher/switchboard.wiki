@@ -8,6 +8,8 @@ switchboard                                              # open the overview
 
 `hooks install` shows what it is going to change and asks first. Hooks exist for Claude Code,
 Codex, Gemini CLI, Qwen Code and GitHub Copilot CLI; aider and any script report in other ways, see [[Other Agents]].
+For Claude Code it also sets `CLAUDE_CODE_DISABLE_MOUSE=1`, so that the mouse does not turn into
+text such as `35;28;55M` in agents you start yourself; restart running agents to pick it up.
 
 ## Your first minutes in the overview
 

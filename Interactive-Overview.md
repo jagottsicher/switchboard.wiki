@@ -51,7 +51,7 @@ the [[Configuration]] switches it off.
 | `enter` | attach with `screen -x`; `Ctrl-a d` brings you back |
 | `PgUp`/`PgDn` | scroll the session view into the scrollback and back; `esc` returns to the live screen |
 | `s` | type a line and send it with Enter; an empty line sends only Enter. While the agent shows a dialog switchboard can read (those of Claude Code), nothing is sent, and the next `s` offers the line again |
-| `M` | switch the mouse tracking of the selected session off, or on again |
+| `M` | switch the mouse tracking of the selected session off, or on again; Claude Code keeps switching it on unless it runs with `CLAUDE_CODE_DISABLE_MOUSE=1`, which `hooks install` sets (see [[Troubleshooting]]) |
 | `1`–`9` | answer the dialog of a waiting agent, see [[Answering Dialogs]] |
 | `h` | switch the session view between screen and history |
 | `m` | switch the session view to the messages the session sent and received, see [[Agents That Talk]] |
@@ -109,7 +109,8 @@ host of the selected session:
   status first,
 - the new window gets the size of the terminal the overview runs in, not the 80×24 of a detached
   screen session, so its view is not shrunk and attaching needs no redraw,
-- the new session is selected as soon as it appears.
+- the new session is selected as soon as it appears; if "agents only" (`a`) or the filter would
+  hide it, the overview switches them off and says so, so a new shell from `N` never runs unseen.
 
 After the directory, `n` asks for the command. It offers `claude` and `claude --resume`; `up` and
 `down` switch between them, and the line can be edited before `enter`: add flags, or put

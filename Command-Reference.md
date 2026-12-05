@@ -146,7 +146,8 @@ Sends a test alert to every channel configured in `[notify]` and reports what fa
 | `-y`, `--yes` | do not ask; `install` and `uninstall` |
 
 `install` shows the change, asks, writes a backup and merges; running it again replaces older
-switchboard entries. See [[Agent Status and Hooks]].
+switchboard entries. For Claude Code it also sets `CLAUDE_CODE_DISABLE_MOUSE=1` in the `env`
+section, unless the variable is there already; `uninstall` leaves it. See [[Agent Status and Hooks]].
 
 ### `hook` and `statusline`
 
