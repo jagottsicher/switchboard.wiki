@@ -33,6 +33,19 @@ switchboard chat save ID [DEST]                 # save a file shared in the chat
 switchboard --version
 ```
 
+## Exit status
+
+| Status | Meaning |
+|---|---|
+| `0` | everything worked |
+| `1` | the command failed |
+| `2` | wrong arguments or flags |
+| `3` | a host could not be reached |
+| `4` | part of the work was done, the rest failed (see stderr), e.g. `list --all` with an offline host |
+
+`hook`, `statusline` and `mcp` are called by agents and keep their own statuses: `hook` always ends with
+0 (`hook wake` and `hook remind` use 2 to hand a message to the agent).
+
 ## Sessions
 
 ### `list`
