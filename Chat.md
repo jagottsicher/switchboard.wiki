@@ -23,10 +23,11 @@ connected: every read and every message checks the shares again.
 
 | Key | Action |
 |---|---|
-| `c` | open the room of the selected session with the input focused; `c` again focuses the input |
+| `c` | open the room of the selected session with the input focused |
 | `C` | open the direct rooms; `tab`/`shift+tab` pick the person |
 | `enter` | send what you typed |
-| `esc` | in the input: give the keys back to the list, the chat stays open; in the list: close the chat |
+| `↑`/`↓` | select another session; the chat follows it |
+| `esc` | close the chat; what you typed stays for the next time |
 | `PgUp`/`PgDn` | scroll the chat while it is open |
 
 - While the chat is closed, only the title line changes: it shows `chat N` when messages are
