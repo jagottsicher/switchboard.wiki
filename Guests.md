@@ -140,6 +140,8 @@ or `switchboard serve --ssh --listen 100.64.0.1:2222`.
 | `send` | text a guest typed into a session |
 | `answer` | a dialog choice a guest picked, with its text |
 | `attach`, `detach` | a guest attached to or left a session |
+| `chat` | a message a guest wrote in the [[Chat]], with its room |
+| `chat-reset` | the owner cleared a chat room for everyone (with `by NAME`) |
 | `revoked` | a guest lost access while connected |
 | `server` | the server started or stopped |
 

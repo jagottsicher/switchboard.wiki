@@ -17,7 +17,7 @@
 | `hook.log` | problems of the hooks and of alerts |
 | `restore-HOSTNAME.json` | the sessions that run now and those that ran before the last restart, for [[Restoring After a Restart]]; the `.lock` and `.run.lock` files next to it guard it and a running restore |
 | `guests.jsonl` | the audit log of the guests, including their chat messages (rotated at 4 MB to `guests.jsonl.1`) |
-| `chat/` | one file of JSON lines per [[Chat]] room, `read/` with what each person has read, `files/` with shared files |
+| `chat/` | one file of JSON lines per [[Chat]] room, `read/` with what each person has read, `clear/` with up to where each person cleared a room for themselves, `files/` with shared files |
 | `talk/` | one mailbox per session: `new/` and `cur/` messages, `files/` copies of attachments |
 | `talk/outbox/` | messages to agents of other hosts, until the relay has delivered them |
 | `talk/directory.json` | the agents of other hosts this machine's agents may see, from the relay |

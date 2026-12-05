@@ -57,6 +57,8 @@ relay = true                          # the overview relays between hosts; this 
 # The chat between you and your guests. See "Chat".
 [chat]
 name = "dev"                          # your name in the chat; defaults to your login name
+keep = 1000                           # messages a room keeps; this is the default
+keep_days = 30                        # days a room keeps messages; this is the default
 ```
 
 ## Reference
@@ -141,6 +143,10 @@ allow = "send"             # view, send or attach
 | Key | Default | Meaning |
 |---|---|---|
 | `name` | login name | your name in the [[Chat]]; no guest can be given the same name |
+| `keep` | `1000` | how many messages a room keeps, 1 to 100000; `0` is the default |
+| `keep_days` | `30` | for how many days a room keeps messages, 1 to 100000; `0` is the default |
+
+`switchboard serve --ssh` reads `[chat]` when it starts; restart it after a change.
 
 ## teams.toml
 

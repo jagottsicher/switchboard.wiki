@@ -308,3 +308,21 @@ Shares a regular file of up to 25 MB; links are not followed. Prints the ID of t
 Copies the file shared with the message `ID` to `DEST`, or into the current directory. An
 existing file is never overwritten.
 
+### `chat clear ROOM`
+
+Hides the messages the room holds now from you; the others still see them.
+
+### `chat reset ROOM`
+
+Removes every message of the room and the files shared in it, for everyone. One message is left
+that says you cleared the room, and the guest log records it.
+
+| Flag | Meaning |
+|---|---|
+| `-y`, `--yes` | do not ask first |
+
+### `chat who ROOM`
+
+Lists who may read the room: you, and the guests the session is shared with, or the two people of
+a direct room.
+
