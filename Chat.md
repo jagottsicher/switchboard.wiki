@@ -4,6 +4,12 @@ The owner of a machine and the guests of its [[SSH server for guests|Guests]] ca
 other without leaving the overview. Chat is for people only: nothing in it is typed into a session,
 and agents do not read it.
 
+![The owner and two guests chat beside the screen of an agent at work in a feature branch](https://raw.githubusercontent.com/jagottsicher/switchboard/develop/docs/images/chat-demo.svg)
+
+The same animation is also available as a GIF,
+[`docs/images/chat-demo.gif`](https://raw.githubusercontent.com/jagottsicher/switchboard/develop/docs/images/chat-demo.gif),
+for places that change SVG files on upload. A still picture:
+
 ![The chat of billing-api beside the screen of the session](https://raw.githubusercontent.com/jagottsicher/switchboard/develop/docs/images/chat.svg)
 
 ## Rooms
