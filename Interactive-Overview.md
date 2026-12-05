@@ -5,11 +5,11 @@ a terminal the overview refuses to start.
 
 ```
 switchboard · 8 sessions · 2 waiting (tab) · guests: anna (payment-gateway)     ← title
-  SESSION                    STATUS   AGE   SCREEN    MESSAGE / DIRECTORY        ← list
-› 41207.billing-api          waiting  4s    detached  Do you want to proceed?
-  agents:8812.inventory-svc  waiting  52s   detached  Do you want to create ReorderPolicy.java?
+  SESSION                    STATUS   AGE   SCREEN    GIT                      MESSAGE / DIRECTORY  ← list
+› 41207.billing-api          waiting  4s    detached  feature/rounding ↑2 ~3 !1  Do you want to proceed?
+  agents:8812.inventory-svc  waiting  52s   detached  feature/reorder ↑1 ~4 ?2   Do you want to create…
   …
-── 41207.billing-api · window 0 · 5h ████▏ 84% · 7d ███   61% · pgup scroll · h history ───  ← session view
+── 41207.billing-api · window 0 · 5h ████▏ 84% · 7d ███   61% · ! Money.java also changed in payment-gateway ──  ← session view
 ⏺ Line items are rounded before they are summed now, and the new test passes.
  …
 ── 1-3 answer  enter attach  s send  n/N new  / filter  a agents  q quit  (back: Ctrl-a d) ─  ← keys
@@ -23,15 +23,43 @@ switchboard · 8 sessions · 2 waiting (tab) · guests: anna (payment-gateway)  
   front of a name means the session runs on the host `agents`. The list takes at most two fifths
   of the terminal and scrolls.
 - **Columns:** `STATUS` (see [[Agent Status and Hooks]]), `AGE` of the last report, `SCREEN`
-  (`attached`, `detached`, `multi`, `dead`), and the agent's message or its directory.
+  (`attached`, `detached`, `multi`, `dead`), `GIT` (see [Git](#git) below), and the agent's
+  message or its directory.
 - **Session view:** the live screen of the selected session with its colors, or its history (`h`)
   or messages (`m`). Its title
   shows the window, the [usage limits](Agent-Status-and-Hooks#usage-limits) of the agent's
-  account as bars (each block 20 %; orange from 80 %, red from 90 %), and hints for scrolling.
+  account as bars (each block 20 %; orange from 80 %, red from 90 %), agents in other clones that
+  changed the same files, the branch, and hints for scrolling.
 - **Key line:** the keys that work for the selected session, drawn as a line across the width;
   a status message, such as `back from 41207.billing-api`, appears at its right end.
 
 The overview refreshes every two seconds.
+
+## Git
+
+When the directory of a session is in a git repository, the `GIT` column shows its state, such as
+`feature/rounding ↑2 ~3 !1`:
+
+| Mark | Meaning |
+|---|---|
+| branch | the checked-out branch, or `@` and the commit when HEAD is detached |
+| `↑2` `↓1` | commits ahead of and behind the upstream branch |
+| `+1` `~3` `=1` `?2` | staged, modified, unmerged and untracked paths |
+| `!1` | files that an agent in another clone of the same repository changed too (red) |
+| `git?` | git did not answer within two seconds |
+
+- **Which directory:** the one the agent reported through its hooks, or else the one switchboard
+  last saw for the session (the same that [[Restoring After a Restart]] uses).
+- **Overlapping changes:** changed files are those that differ from the upstream, uncommitted or in
+  commits that are not pushed yet. Clones are the same repository when their `origin` URLs match,
+  in ssh or https form, on this machine or on other hosts; without an `origin`, only worktrees of
+  one repository on one machine are. Agents in the same working tree are not compared. The title
+  of the selected session names the other agent and up to two files.
+- **Cost:** git runs at most every ten seconds per directory, with a two-second limit, never
+  fetches and never takes the index lock. Ahead and behind are as of the last fetch.
+- **Narrow terminals** leave the column out. `switchboard list` has a `GIT` column too, and
+  `list --json` carries the full state. Guests see branch and counts only, not the files or the
+  repository URL.
 
 ## Colors
 

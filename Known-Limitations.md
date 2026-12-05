@@ -1,3 +1,6 @@
+- Ahead and behind in the `GIT` column compare with the upstream branch as it was last fetched;
+  switchboard never fetches. Files that another clone changed are only noticed while its agent
+  runs, and at most 200 changed files per working tree are compared.
 - `peek`, the status from the screen and the scrollback of the overview rely on
   `screen -X hardcopy`. screen 4.09 stores only the low byte of each character in a hardcopy, so
   box-drawing characters and other symbols outside Latin-1 are garbled there. The live screen in

@@ -45,7 +45,9 @@ switchboard --version
 | `--json` | JSON output for scripts |
 
 Sessions that need attention come first. Status values are explained in
-[[Agent Status and Hooks]].
+[[Agent Status and Hooks]]. The `GIT` column shows the branch and changes of the session's
+directory, as in the [overview](Interactive-Overview#git); `--json` includes the full git state
+under `git`.
 
 ### `peek SESSION`
 
