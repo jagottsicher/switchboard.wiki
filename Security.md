@@ -71,6 +71,12 @@ Real isolation between people needs separate users or containers. See [[Guests]]
   reach every agent its sessions may talk to, and no other: a message from a shell outside any
   session on another host is held to the same rule. Only a shell on the relay's own machine may
   write to any session.
+- **Relay-only keys** (`switchboard talk relay-key`) are restricted with `restrict` and the forced
+  command `serve --stdio --relay-only`: no shell, no terminal, no forwarding. The server answers
+  only the relay's operations from an allowlist, and lists only the agents' names, status, message
+  and directory; `--sessions` narrows that to some agents. The relay's owner can still write to
+  those agents, and they act on what they read. A second, unrestricted line for the same key in
+  `authorized_keys` would void the restriction; `relay-key --add` refuses such a key.
 
 ## Supply chain
 

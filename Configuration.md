@@ -70,6 +70,7 @@ keep_days = 30                        # days a room keeps messages; this is the 
 | `name` | required | name in switchboard; no colons, spaces or leading dash; unique |
 | `ssh` | `name` | host alias for `ssh`; `~/.ssh/config` applies |
 | `binary` | `switchboard` | path of switchboard on the host; `~/` is the home directory there |
+| `relay_only` | `false` | reached only by the relay of messages between agents, with a key that may do nothing else; its sessions are not shown. See [Agents That Talk](Agents-That-Talk#a-relay-without-a-shell) |
 
 ### `[notify]`
 

@@ -147,6 +147,45 @@ Every host needs a switchboard of the same version, with `hooks install` and `mc
 there. Use one relay for a group of hosts: if two machines list each other and both relay, set
 `relay = false` in `[talk]` on all but one.
 
+## A relay without a shell
+
+The relay reaches other hosts with ssh, so by default it needs a full login there. For someone
+else's machine, a key that may only serve the relay is enough. On the machine that grants access:
+
+```sh
+switchboard talk relay-key anna-relay.pub                         # print the authorized_keys line
+switchboard talk relay-key anna-relay.pub --sessions 'api,web-*' --add   # add it after asking
+```
+
+The line is `restrict,command="… serve --stdio --relay-only …" ssh-ed25519 …`: whatever the other
+side asks for, sshd runs the relay server, with no terminal and no forwarding. It answers only
+`list` (agents only: name, status, message, directory), `talk_outbox`, `talk_ack`,
+`talk_deliver` and `talk_directory`; everything else gets the error code `relay_only`.
+
+| `--sessions` | Effect |
+|---|---|
+| not given | all agents of the machine take part |
+| `api,web-*` | only agents in sessions with matching names: others are not listed, messages to them come back to the sender, and their own messages stay in the outbox |
+
+On the relay's machine, give the key its own ssh alias with `IdentityFile` and
+`IdentitiesOnly yes`, and set `relay_only = true` for the host:
+
+```toml
+[[host]]
+name = "bob"
+ssh = "bob-relay"
+relay_only = true
+```
+
+- The host is not shown in the overview or in `list --all`; `list --host bob`, `peek bob:…`,
+  `send`, `attach` and `hosts install` refuse it with a clear message.
+- `hosts check` shows `ok, relay only, N agents for the relay`.
+- Its ssh connection uses its own control socket, so it never shares a connection with a full
+  login to the same account.
+- If a host without `relay_only` turns out to be served relay-only, the overview warns:
+  set `relay_only = true`.
+- Use a key made only for this: sshd uses the first line of a key in `authorized_keys`.
+
 ## What teams protect
 
 Teams, limits and the log guard against mistakes, loops and careless instructions. They do not

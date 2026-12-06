@@ -74,7 +74,9 @@ Then check: `switchboard hosts check`.
 ## Hosts and agents that talk
 
 Agents on different hosts can talk to each other through a relay on the machine that reaches all
-hosts; see [[Agents That Talk]].
+hosts; see [[Agents That Talk]]. For a machine of someone else, a key that only serves the relay
+is enough: mark the host with `relay_only = true`, and it takes part in the relay without showing
+in the overview. See [Agents That Talk](Agents-That-Talk#a-relay-without-a-shell).
 
 ## Hosts and guests
 

@@ -19,7 +19,7 @@ switchboard hooks print|install|uninstall       # manage the agent hooks
 switchboard hosts check                         # check the configured hosts
 switchboard hosts install HOST                  # install switchboard and its hooks on a host
 switchboard team [add|remove|list]              # teams of agents that see each other and talk
-switchboard talk [send|inbox|log|pause|resume]  # messages between agents from a shell
+switchboard talk [send|inbox|log|pause|resume|relay|relay-key]  # messages between agents and hosts
 switchboard talk relay                          # carry messages between agents of different hosts
 switchboard mcp [install|uninstall]             # the tools for agents that talk
 switchboard guests [add|remove|list|log]        # guests of the SSH server
