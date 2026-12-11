@@ -6,7 +6,7 @@ If the file cannot be read, the overview still starts with this machine only and
 The overview creates the file and its directory the first time it starts, with every setting
 commented out as an example; remove the `#` in front of what you need. It never changes a file
 that is there. The apt and rpm packages install the same file as
-`/usr/share/doc/switchboard/config.example.toml`, and the release archives contain it as
+`/usr/share/doc/switchboard-ai-tui/config.example.toml`, and the release archives contain it as
 `config.example.toml`. A package cannot create the file itself: it is installed for the whole
 machine, not for one user.
 

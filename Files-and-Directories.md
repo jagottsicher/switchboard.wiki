@@ -50,6 +50,6 @@ Only after asking, and with a backup next to the file:
 | Path | Content |
 |---|---|
 | `/usr/bin/switchboard`, `/usr/bin/swb` | the program and its short name |
-| `/usr/share/doc/switchboard/` | README and SECURITY.md |
+| `/usr/share/doc/switchboard-ai-tui/` | README and SECURITY.md (the directory follows the package name, which is `switchboard-ai-tui`) |
 | `/usr/lib/systemd/user/switchboard-guests.service` | the SSH server for guests as a user service, not enabled |
 | `/usr/lib/systemd/user/switchboard-relay.service` | the relay between hosts as a user service, not enabled |

@@ -16,10 +16,10 @@ For amd64, arm64 and armhf, from the signed apt repository:
 curl -fsSL https://pkg.switchboard.jens-schendel.com/signing-key.asc | sudo gpg --dearmor -o /usr/share/keyrings/switchboard.gpg
 echo "deb [signed-by=/usr/share/keyrings/switchboard.gpg] https://pkg.switchboard.jens-schendel.com/apt stable main" | sudo tee /etc/apt/sources.list.d/switchboard.list
 sudo apt update
-sudo apt install switchboard
+sudo apt install switchboard-ai-tui
 ```
 
-## Fedora, RHEL and openSUSE (dnf)
+## Fedora, RHEL and derivatives (dnf)
 
 ```sh
 sudo rpm --import https://pkg.switchboard.jens-schendel.com/signing-key.asc
@@ -31,7 +31,31 @@ enabled=1
 gpgcheck=1
 gpgkey=https://pkg.switchboard.jens-schendel.com/signing-key.asc
 EOF
-sudo dnf install switchboard
+sudo dnf install switchboard-ai-tui
+```
+
+## openSUSE (zypper)
+
+The same repository, with three differences zypper needs: it reads `/etc/zypp/repos.d/`, not
+`/etc/yum.repos.d/`; its `gpgcheck=1` would also demand a signature on the repository index, which
+this repository does not carry, so package checking is asked for explicitly instead; and `priority`
+keeps this repository ahead of openSUSE's own, unrelated `switchboard` package regardless of version
+numbers.
+
+```sh
+sudo rpm --import https://pkg.switchboard.jens-schendel.com/signing-key.asc
+sudo tee /etc/zypp/repos.d/switchboard.repo <<'EOF'
+[switchboard]
+name=switchboard
+baseurl=https://pkg.switchboard.jens-schendel.com/rpm/stable/$basearch
+enabled=1
+priority=90
+pkg_gpgcheck=1
+repo_gpgcheck=0
+gpgkey=https://pkg.switchboard.jens-schendel.com/signing-key.asc
+EOF
+sudo zypper refresh
+sudo zypper install switchboard-ai-tui
 ```
 
 ## Homebrew (macOS and Linux)
@@ -44,12 +68,23 @@ brew install jagottsicher/switchboard/switchboard
 
 - install GNU screen as a dependency,
 - put `switchboard` into `/usr/bin` (Homebrew: its own `bin`) and add the short name `swb`,
-- install the README and SECURITY.md under `/usr/share/doc/switchboard`,
+- install the README and SECURITY.md under `/usr/share/doc/switchboard-ai-tui`,
 - bring the SSH server for guests as a service that is **not** enabled until you enable it
   (systemd user unit `switchboard-guests`, or `brew services start switchboard`), see [[Guests]].
 
-Updates come with `apt upgrade`, `dnf upgrade` or `brew upgrade`. The `.deb` and `.rpm` files are
-also attached to every [release](https://github.com/jagottsicher/switchboard/releases).
+Updates come with `apt upgrade`, `dnf upgrade`, `zypper update` or `brew upgrade`. The `.deb` and
+`.rpm` files are also attached to every
+[release](https://github.com/jagottsicher/switchboard/releases).
+
+The package is called `switchboard-ai-tui`, not `switchboard`: an unrelated program of that name —
+elementary OS's settings app — is packaged by many distributions at a much higher version number,
+which apt and zypper would pick instead. Only the package name differs. The program is still
+`switchboard`, `swb` still works, and the config still lives in
+`~/.config/switchboard/config.toml`.
+
+Installed under the old name before 0.10.0? `dnf upgrade` and `zypper update` take it over by
+themselves. apt performs the takeover only once the new package is pulled in, so there it takes one
+`sudo apt install switchboard-ai-tui`.
 
 ## Release archives
 
