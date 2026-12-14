@@ -16,7 +16,7 @@ For amd64, arm64 and armhf, from the signed apt repository:
 curl -fsSL https://pkg.switchboard.jens-schendel.com/signing-key.asc | sudo gpg --dearmor -o /usr/share/keyrings/switchboard.gpg
 echo "deb [signed-by=/usr/share/keyrings/switchboard.gpg] https://pkg.switchboard.jens-schendel.com/apt stable main" | sudo tee /etc/apt/sources.list.d/switchboard.list
 sudo apt update
-sudo apt install switchboard-ai-tui
+sudo apt install switchboard-tui
 ```
 
 ## Fedora, RHEL and derivatives (dnf)
@@ -31,7 +31,7 @@ enabled=1
 gpgcheck=1
 gpgkey=https://pkg.switchboard.jens-schendel.com/signing-key.asc
 EOF
-sudo dnf install switchboard-ai-tui
+sudo dnf install switchboard-tui
 ```
 
 ## openSUSE (zypper)
@@ -55,7 +55,7 @@ repo_gpgcheck=0
 gpgkey=https://pkg.switchboard.jens-schendel.com/signing-key.asc
 EOF
 sudo zypper refresh
-sudo zypper install switchboard-ai-tui
+sudo zypper install switchboard-tui
 ```
 
 ## Homebrew (macOS and Linux)
@@ -68,7 +68,7 @@ brew install jagottsicher/switchboard/switchboard
 
 - install GNU screen as a dependency,
 - put `switchboard` into `/usr/bin` (Homebrew: its own `bin`) and add the short name `swb`,
-- install the README and SECURITY.md under `/usr/share/doc/switchboard-ai-tui`,
+- install the README and SECURITY.md under `/usr/share/doc/switchboard-tui`,
 - bring the SSH server for guests as a service that is **not** enabled until you enable it
   (systemd user unit `switchboard-guests`, or `brew services start switchboard`), see [[Guests]].
 
@@ -76,15 +76,16 @@ Updates come with `apt upgrade`, `dnf upgrade`, `zypper update` or `brew upgrade
 `.rpm` files are also attached to every
 [release](https://github.com/jagottsicher/switchboard/releases).
 
-The package is called `switchboard-ai-tui`, not `switchboard`: an unrelated program of that name —
+The package is called `switchboard-tui`, not `switchboard`: an unrelated program of that name —
 elementary OS's settings app — is packaged by many distributions at a much higher version number,
 which apt and zypper would pick instead. Only the package name differs. The program is still
 `switchboard`, `swb` still works, and the config still lives in
 `~/.config/switchboard/config.toml`.
 
-Installed under the old name before 0.10.0? `dnf upgrade` and `zypper update` take it over by
-themselves. apt performs the takeover only once the new package is pulled in, so there it takes one
-`sudo apt install switchboard-ai-tui`.
+Installed under an old name — `switchboard`, before 0.10.0, or `switchboard-ai-tui`, before 0.12.0?
+`dnf upgrade` and `zypper update` take it over by themselves. apt performs the takeover only once
+the new package is pulled in, so there it takes one `sudo apt install switchboard-tui`, whichever
+of the two old names it is coming from.
 
 ## Release archives
 

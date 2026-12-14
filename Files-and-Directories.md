@@ -12,6 +12,7 @@
 | Path | Content |
 |---|---|
 | `sessions/` | one record per screen session: status, message, window, directory, usage limits |
+| `activity/` | one file per screen session with a hash of its last-seen content and when it last changed; the fallback the list sorts a session by when it has no record, or no `status_since` (see [[Interactive Overview]]) |
 | `accounts/` | the latest usage limits of each agent account, shared by all its sessions |
 | `events/` | the hook and `notify` events of each session (JSON lines, rotated at 1 MB), the source of the history |
 | `hook.log` | problems of the hooks and of alerts |
@@ -50,6 +51,6 @@ Only after asking, and with a backup next to the file:
 | Path | Content |
 |---|---|
 | `/usr/bin/switchboard`, `/usr/bin/swb` | the program and its short name |
-| `/usr/share/doc/switchboard-ai-tui/` | README and SECURITY.md (the directory follows the package name, which is `switchboard-ai-tui`) |
+| `/usr/share/doc/switchboard-tui/` | README and SECURITY.md (the directory follows the package name, which is `switchboard-tui`) |
 | `/usr/lib/systemd/user/switchboard-guests.service` | the SSH server for guests as a user service, not enabled |
 | `/usr/lib/systemd/user/switchboard-relay.service` | the relay between hosts as a user service, not enabled |

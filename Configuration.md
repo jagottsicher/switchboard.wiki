@@ -6,7 +6,7 @@ If the file cannot be read, the overview still starts with this machine only and
 The overview creates the file and its directory the first time it starts, with every setting
 commented out as an example; remove the `#` in front of what you need. It never changes a file
 that is there. The apt and rpm packages install the same file as
-`/usr/share/doc/switchboard-ai-tui/config.example.toml`, and the release archives contain it as
+`/usr/share/doc/switchboard-tui/config.example.toml`, and the release archives contain it as
 `config.example.toml`. A package cannot create the file itself: it is installed for the whole
 machine, not for one user.
 
@@ -41,9 +41,10 @@ name = "resume via proxy"
 command = "claude --resume"
 env = { ANTHROPIC_BASE_URL = "http://127.0.0.1:8787" }
 
-# How the overview shows the selected session. See "Interactive Overview".
+# How the overview shows the selected session and sorts the list. See "Interactive Overview".
 [overview]
 colors = true                         # with its colors; this is the default
+group_by_host = false                 # sort by host instead of recency; this is the default
 
 # The SSH server for guests. See "Guests".
 [guests]
@@ -104,6 +105,7 @@ Without profiles, `n` offers `command`, and for the default `claude` also `claud
 | Key | Default | Meaning |
 |---|---|---|
 | `colors` | `true` | show the screen of the selected session with its colors |
+| `group_by_host` | `false` | sort the list by host, then by session ID, as switchboard sorted before 0.12.1, instead of by how recently a session changed; also used by `switchboard list` |
 
 ### `[guests]`
 

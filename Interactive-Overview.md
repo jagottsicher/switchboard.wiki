@@ -18,10 +18,19 @@ switchboard · 8 sessions · 2 waiting (tab) · guests: anna (payment-gateway)  
 - **Title:** number of sessions, how many agents wait (`tab` jumps to them), active filter,
   hosts that are offline, "talk paused" while messages between agents are paused, and the [[Guests]] connected to this machine with the session each one
   looks at.
-- **List:** all sessions of this machine and of the [configured hosts](Several-Hosts). Agents
-  that wait come first, then working and idle ones, plain screen sessions last. `agents:` in
-  front of a name means the session runs on the host `agents`. The list takes at most two fifths
-  of the terminal and scrolls.
+- **List:** all sessions of this machine and of the [configured hosts](Several-Hosts), mixed
+  together regardless of host. Agents that wait come first, then working and idle ones, plain
+  screen sessions last. Within each of those groups, the one that changed most recently comes
+  first: for an agent with a status report, when it last changed status (so an idle agent that
+  just finished its turn is above one that has been idle longer); for a plain screen session, or
+  an agent known only from its screen, when its screen last visibly changed. `agents:` in front of
+  a name means the session runs on the host `agents`. The list takes at most two fifths of the
+  terminal and scrolls.
+  - `overview.group_by_host` (see [[Configuration]]) restores the sort switchboard used before
+    0.12.1: by host (this machine first), then by session ID, ignoring recency. `switchboard list`
+    uses the same setting.
+  - Recency is each host's own clock: a session on a host whose clock runs ahead can show as more
+    recent than one that actually changed later on a different host.
 - **Columns:** `STATUS` (see [[Agent Status and Hooks]]), `AGE` of the last report, `SCREEN`
   (`attached`, `detached`, `multi`, `dead`), `GIT` (see [Git](#git) below), and the agent's
   message or its directory.
