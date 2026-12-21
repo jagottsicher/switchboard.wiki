@@ -94,7 +94,7 @@ the [[Configuration]] switches it off.
 | `m` | switch the session view to the messages the session sent and received, see [[Agents That Talk]] |
 | `c` | open the chat of the selected session, beside its screen or in its place, see [[Chat]] |
 | `C` | open the chat with one person directly; `tab` picks the person |
-| `n` | start a new agent on the host of the selected session: directory, then command |
+| `n` | start a new agent on the host of a session moved to on purpose, or locally otherwise: directory, then command |
 | `N` | start a new screen session with a login shell and no agent, the same way |
 | `R` | start the sessions again that ran before a host restarted, after `y`; `f` forgets them, see [[Restoring After a Restart]] |
 | `/` | filter by name, status, directory or message; `esc` clears it |
@@ -133,7 +133,11 @@ with Esc, are missing. The event log is removed when the session ends.
 host, the parent directory of the selected agent there, or the home directory. `tab` completes
 the directory on that host like a shell: only directories, hidden ones only when the name starts
 with a dot, and a second `tab` lists the matches when there are several. The agent starts on the
-host of the selected session:
+host of a session moved to on purpose with `↑`/`↓`, `k`/`j`, `g`/`G` or `tab`/`shift+tab`; it
+starts locally when no session was moved to that way, even if the list happens to have one
+selected already, for instance right after a restart when only restored remote sessions are
+there yet (see [[Restoring After a Restart]]). To start on a remote host right away, move to one
+of its sessions first, even if it is the only row shown.
 
 - the session is named after the directory and what runs in it: the program of the command for
   an agent, `sh` for a shell started with `N` (`~/src/billing.api` → `billing-api-claude` or

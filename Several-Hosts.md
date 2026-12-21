@@ -50,8 +50,11 @@ Then check: `switchboard hosts check`.
 - `list --all` shows all hosts on the command line, `list --host NAME` one host. Hosts that
   cannot be reached are named in warnings; when none of the hosts can be listed, `list` fails.
 - Address remote sessions as `HOST:SESSION` in `peek`, `send`, `answer`, `attach` and `history`.
-- `n` starts a new agent and `N` a plain shell on the host of the selected session; `tab`
-  completes directories on that host.
+- `n` starts a new agent and `N` a plain shell on the host of a session moved to on purpose;
+  `tab` completes directories on that host. Without moving to one, both start locally, even if a
+  remote session happens to be the one selected -- the case right after a local restart, where
+  the local sessions are gone and only restored remote ones are left in the list (see
+  [[Restoring After a Restart]]).
 - If switchboard runs as another user on a host than on your machine, the overview shows its
   sessions as `user@host:SESSION`, for example `deploy@ci:4711.api-claude`. That is only how they
   are shown; address them as `ci:4711.api-claude` as before.
