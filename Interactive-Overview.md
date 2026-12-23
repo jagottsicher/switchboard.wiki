@@ -162,18 +162,21 @@ are set in the [[Configuration]]:
 ```toml
 [start]
 command = "claude --resume"
+proxy = "http://127.0.0.1:8787"
 
 [[start.profile]]
-name = "resume via proxy"
+name = "resume proxied"
 command = "claude --resume"
-env = { ANTHROPIC_BASE_URL = "http://127.0.0.1:8787" }
+proxied = true
 ```
 
-The proxy profile is only an example: the proxy on the same machine could be a gateway such as
-OmniRoute that routes the requests to several providers, a proxy that forwards them to DeepSeek or
-another model, or one that trims the context. Any agent and any variable it reads works the same
-way. The variables reach the command through `env`, so they work with every login shell and on
-remote hosts.
+A proxied agent is Claude Code with `ANTHROPIC_BASE_URL` set to `proxy` from the configuration: a
+gateway such as OmniRoute, a service such as DeepSeek, or a proxy that trims the context. When the
+proxy changes, press `ctrl+p` while `n` asks for the command and type the new URL; `enter` puts it
+into the command line and saves it as `proxy` for the next agents. In a profile that sets
+`ANTHROPIC_BASE_URL` in its own `env`, `ctrl+p` changes it for that one start only. Agents that are
+already running keep their address. The variables reach the command through `env`, so they work with
+every login shell and on remote hosts.
 
 ## Bell
 

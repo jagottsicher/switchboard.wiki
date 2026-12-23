@@ -35,11 +35,13 @@ command = "my-alert"                  # any command, run with sh -c
 # What n in the overview starts. See "Interactive Overview".
 [start]
 command = "claude --resume"           # run through the login shell; defaults to claude
+proxy = "http://127.0.0.1:8787"       # base URL of proxied agents; this is the default
 
 [[start.profile]]                     # commands to choose from after the directory
-name = "resume via proxy"
+name = "resume proxied"
 command = "claude --resume"
-env = { ANTHROPIC_BASE_URL = "http://127.0.0.1:8787" }
+proxied = true                        # sets ANTHROPIC_BASE_URL to proxy
+env = { NAME = "value" }              # any other environment variables
 
 # How the overview shows the selected session and sorts the list. See "Interactive Overview".
 [overview]
@@ -90,15 +92,17 @@ keep_days = 30                        # days a room keeps messages; this is the 
 | Key | Default | Meaning |
 |---|---|---|
 | `command` | `claude` | command for new agents, run through the login shell of the host |
+| `proxy` | `http://127.0.0.1:8787` | base URL of proxied agents, as seen from the host they run on; `ctrl+p` in the `n` dialog changes it |
 
-Without profiles, `n` offers `command`, and for the default `claude` also `claude --resume`. With
-`[[start.profile]]` entries, it offers those instead, in their order:
+Without profiles, `n` offers `command`, and for the default `claude` also `claude --resume`,
+and both of them proxied once `proxy` is set. With `[[start.profile]]` entries, it offers those instead, in their order:
 
 | Key | Default | Meaning |
 |---|---|---|
 | `name` | the command | shown in the overview |
 | `command` | required | command with its arguments and flags, run through the login shell |
-| `env` | none | environment variables for the command, for example `ANTHROPIC_BASE_URL` to send the requests through a proxy |
+| `proxied` | `false` | sets `ANTHROPIC_BASE_URL` to `proxy` for the command |
+| `env` | none | environment variables for the command; `ANTHROPIC_BASE_URL` here gives the profile an address of its own and cannot be combined with `proxied` |
 
 ### `[overview]`
 
